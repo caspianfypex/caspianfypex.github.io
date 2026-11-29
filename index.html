@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | Sinan Tahirov Portfolio</title>
-  <meta name="description" content="Personal portfolio of Sinan Tahirov: an introduction, featured work and ways to get in touch.">
+  <meta name="description" content="Sinan Tahirov is a first-year Computer Science student at ADA University and a part-time Backend Developer at CROCUSOFT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
@@ -20,6 +20,46 @@
   <header id="site-header"></header>
 
   <main id="main-content" tabindex="-1">
+    <div class="container">
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__text">
+          <h1 id="hero-title" class="reveal" style="--i: 0">Sinan Tahirov</h1>
+          <p class="hero__lead reveal" style="--i: 1">First-year CS student at ADA University who breaks things to learn how they work.</p>
+          <p class="hero__summary reveal" style="--i: 2">I am a Computer Science student at ADA University and a part-time Backend Developer at CROCUSOFT. I develop APIs using backend technologies such as Python, FastAPI, PostgreSQL, Redis, and Docker. I am continuously developing my expertise in AI Engineering and working on Machine Learning and LLM-based projects.</p>
+          <div class="hero__actions reveal" style="--i: 3">
+            <a class="btn btn--primary" href="projects.html">See my projects</a>
+            <a class="btn btn--secondary" href="play.html">Play my resume</a>
+          </div>
+        </div>
+
+        <figure class="hero__photo reveal" style="--i: 1">
+          <!-- TODO: add profile photo. Save it as assets/img/profile/profile.jpg (portrait, 4:5, ~960x1200),
+               then replace the placeholder <div> below with:
+               <img src="assets/img/profile/profile.jpg" width="480" height="600" alt="TODO: describe the photo, e.g. Portrait of Sinan Tahirov ..." fetchpriority="high">
+               The width/height attributes plus aspect-ratio in home.css reserve the space, so nothing shifts when it loads. -->
+          <div class="hero__placeholder" aria-hidden="true">ST</div>
+        </figure>
+      </section>
+
+      <section class="status reveal" style="--i: 4" aria-label="Currently">
+        <dl class="status__list">
+          <div class="status__item">
+            <dt>Currently studying</dt>
+            <dd>BSCS at ADA</dd>
+          </div>
+          <div class="status__item">
+            <dt>Working</dt>
+            <dd>Crocusoft</dd>
+          </div>
+          <div class="status__item">
+            <dt>Based in</dt>
+            <dd>Baku</dd>
+          </div>
+        </dl>
+      </section>
+
+    </div>
   </main>
 
   <footer id="site-footer"></footer>
