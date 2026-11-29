@@ -11,7 +11,7 @@
   "use strict";
 
   var timeline = [
-    // ---- Education ----
+    // ---- Education (newest at the top, oldest at the bottom) ----
     {
       type: "education",
       year: "Fall 2026–Present",
@@ -19,21 +19,19 @@
       detail: "BSCS. Interested in AI, Machine Learning, and Backend Engineering."
     },
     {
-      // TODO: add the year (or month and year) of completion
       type: "education",
-      year: "Completed",
-      title: "Supervised Machine Learning",
-      detail: "DeepLearning.AI course."
-    },
-    {
-      // TODO: add the year (or month and year) of completion
-      type: "education",
-      year: "Completed",
+      year: "Jan 2026",
       title: "Advanced Learning Algorithms",
       detail: "DeepLearning.AI course."
     },
+    {
+      type: "education",
+      year: "Dec 2025",
+      title: "Supervised Machine Learning",
+      detail: "DeepLearning.AI course."
+    },
 
-    // ---- Activities ----
+    // ---- Activities (newest at the top, oldest at the bottom) ----
     {
       type: "activities",
       year: "2026–Present",
@@ -43,8 +41,8 @@
     {
       type: "activities",
       year: "2026",
-      title: "TurboAZ",
-      detail: "A machine-learning-based car price prediction project using real-world automotive data."
+      title: "University engineering projects",
+      detail: "LEGO EV3 robotics, logic gates, and programming."
     },
     {
       type: "activities",
@@ -55,12 +53,12 @@
     {
       type: "activities",
       year: "2026",
-      title: "University engineering projects",
-      detail: "LEGO EV3 robotics, logic gates, and programming."
+      title: "Car Price Prediction",
+      detail: "A machine-learning-based car price prediction project using real-world automotive data."
     },
     {
       type: "activities",
-      year: "2026–Present",
+      year: "2025–Present",
       title: "Gym training",
       detail: "Regular gym training and personal fitness development."
     }
