@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Sinan Tahirov Portfolio</title>
-  <meta name="description" content="Learn more about Sinan Tahirov: background, skills and interests.">
+  <meta name="description" content="Education, activities and skills of Sinan Tahirov, a Computer Science student at ADA University interested in AI, Machine Learning, and Backend Engineering.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
@@ -20,6 +20,124 @@
   <header id="site-header"></header>
 
   <main id="main-content" tabindex="-1">
+    <div class="container">
+
+      <!-- 1. About me -->
+      <section class="about-intro grid" aria-labelledby="about-title">
+        <h1 id="about-title" class="col-4 reveal" style="--i: 0">About me</h1>
+        <p class="about-intro__text col-8 reveal" style="--i: 1">I am from Azerbaijan and currently study Computer Science at ADA University, starting in Fall 2026. I am interested in Artificial Intelligence, Machine Learning, and Backend Engineering, and I have practical experience developing backend applications and AI-powered systems. My long-term academic goal is to pursue a Master's degree in AI/ML in the United States.</p>
+      </section>
+
+      <!-- 2a. Education (timeline is built from the array in assets/js/about.js) -->
+      <section class="section grid" aria-labelledby="education-title">
+        <div class="section__head col-4">
+          <h2 id="education-title">Education</h2>
+        </div>
+        <div class="col-8">
+          <ol class="timeline" data-timeline="education"></ol>
+        </div>
+      </section>
+
+      <!-- 2b. Activities -->
+      <section class="section grid" aria-labelledby="activities-title">
+        <div class="section__head col-4">
+          <h2 id="activities-title">Activities</h2>
+        </div>
+        <div class="col-8">
+          <ol class="timeline" data-timeline="activities"></ol>
+          <noscript><p>The education and activities timelines need JavaScript to display.</p></noscript>
+        </div>
+      </section>
+
+      <!-- 3. Skills -->
+      <section class="section grid" aria-labelledby="skills-title">
+        <div class="section__head col-4">
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="col-8 skills">
+          <div class="skills__group">
+            <h3>Technical</h3>
+            <dl class="skills__list">
+              <div>
+                <dt>Programming</dt>
+                <dd><ul class="tags" role="list"><li class="tag">Python</li><li class="tag">SQL</li><li class="tag">JavaScript</li></ul></dd>
+              </div>
+              <div>
+                <dt>Backend</dt>
+                <dd><ul class="tags" role="list"><li class="tag">FastAPI</li><li class="tag">REST APIs</li><li class="tag">SQLAlchemy</li><li class="tag">Pydantic</li><li class="tag">Alembic</li><li class="tag">OAuth2/JWT</li></ul></dd>
+              </div>
+              <div>
+                <dt>Databases</dt>
+                <dd><ul class="tags" role="list"><li class="tag">PostgreSQL</li><li class="tag">SQLite</li><li class="tag">Redis</li></ul></dd>
+              </div>
+              <div>
+                <dt>Infrastructure</dt>
+                <dd><ul class="tags" role="list"><li class="tag">Docker</li><li class="tag">Git</li><li class="tag">GitHub</li></ul></dd>
+              </div>
+              <div>
+                <dt>AI/ML</dt>
+                <dd><ul class="tags" role="list"><li class="tag">scikit-learn</li><li class="tag">XGBoost</li><li class="tag">Supervised Learning</li><li class="tag">RAG</li><li class="tag">LLMs</li><li class="tag">LangChain</li><li class="tag">FAISS</li><li class="tag">BM25</li><li class="tag">Vector search</li><li class="tag">Prompt engineering</li></ul></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="skills__group">
+            <h3>Other</h3>
+            <ul class="tags" role="list">
+              <li class="tag">Problem-solving and analytical thinking</li>
+              <li class="tag">Project management and product development</li>
+              <li class="tag">Entrepreneurship and business development</li>
+              <li class="tag">Teamwork and collaboration</li>
+              <li class="tag">Technical documentation and presentation</li>
+            </ul>
+          </div>
+
+          <div class="skills__group">
+            <h3>Languages</h3>
+            <ul class="tags" role="list">
+              <li class="tag">Azerbaijani</li>
+              <li class="tag">Turkish</li>
+              <li class="tag">Russian</li>
+              <li class="tag">English</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Fun facts -->
+      <section class="section grid" aria-labelledby="facts-title">
+        <div class="section__head col-4">
+          <h2 id="facts-title">Fun facts</h2>
+        </div>
+        <div class="col-8">
+          <ul class="facts" role="list">
+            <li class="card">
+              <h3 class="card__title">Builds real products</h3>
+              <p>I enjoy building real-world software products rather than limiting myself to theoretical learning. I often take projects from an initial idea through development and implementation.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Backend and AI together</h3>
+              <p>I am particularly interested in combining Backend Engineering with AI Engineering, especially building practical applications powered by Machine Learning and LLMs.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Entrepreneurial</h3>
+              <p>I am entrepreneurial and enjoy experimenting with business ideas. I have experience working on my own startup projects alongside my academic and technical development.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Interests</h3>
+              <p>AI, software development, entrepreneurship, technology, and building practical products.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. Call to action -->
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title" class="cta__title">Prefer something more fun?</h2>
+        <a class="btn btn--on-dark" href="play.html">Play my interactive resume <span aria-hidden="true">&rarr;</span></a>
+      </section>
+
+    </div>
   </main>
 
   <footer id="site-footer"></footer>
