@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Play | Sinan Tahirov Portfolio</title>
-  <meta name="description" content="An interactive, gamified resume: explore Sinan Tahirov's experience and skills by playing.">
+  <meta name="description" content="Sinan's Town: an interactive, gamified resume. Walk around a pixel town to explore Sinan Tahirov's education, experience, projects and skills.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
@@ -14,12 +14,36 @@
   <link rel="stylesheet" href="assets/css/play.css">
   <script src="assets/js/components.js" defer></script>
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/play.js" defer></script>
+  <script type="module" src="assets/js/game/main.js"></script>
 </head>
 <body>
   <header id="site-header"></header>
 
   <main id="main-content" tabindex="-1">
+    <div class="container play">
+      <div class="play__head">
+        <h1>Play my resume</h1>
+      </div>
+
+      <!-- Removed by the game once it has loaded (ES modules do not run from file://) -->
+      <p class="play__note" id="boot-note">Loading the game… If this message stays, open the site through a local server such as Live Server. You can also read the <a href="about.html">About</a> and <a href="projects.html">Projects</a> pages.</p>
+
+      <div class="game" id="game" hidden>
+        <div class="game__stage" id="stage">
+          <canvas class="game__canvas" id="town" tabindex="0" aria-label="Sinan's Town game map. Move with the arrow keys or W A S D. Press Enter or Space near a building to open it."></canvas>
+
+          <div class="start" id="start-screen">
+            <h2 class="start__title">Sinan Tahirov: Sinan's Town</h2>
+            <dl class="start__controls">
+              <div><dt><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk</dd></div>
+              <div><dt><kbd>Enter</kbd> or <kbd>Space</kbd></dt><dd>Open a building</dd></div>
+              <div><dt><kbd>Esc</kbd></dt><dd>Close a panel</dd></div>
+            </dl>
+            <button class="btn btn--primary" type="button" id="start-button">Start exploring</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer id="site-footer"></footer>
