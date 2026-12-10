@@ -29,6 +29,19 @@
       <p class="play__note" id="boot-note">Loading the game… If this message stays, open the site through a local server such as Live Server. You can also read the <a href="about.html">About</a> and <a href="projects.html">Projects</a> pages.</p>
 
       <div class="game" id="game" hidden>
+        <div class="hud">
+          <div class="hud__progress">
+            <p id="hud-count">Sections discovered: 0/8</p>
+            <div class="xp" id="xp" role="progressbar" aria-label="Experience points" aria-valuemin="0" aria-valuemax="800" aria-valuenow="0"><span class="xp__fill" id="xp-fill"></span></div>
+            <p class="hud__xp" id="xp-text">0 XP</p>
+          </div>
+          <div class="hud__actions">
+            <button class="hud__button" type="button" id="summary-button" hidden>View summary</button>
+            <button class="hud__button" type="button" id="sound-button">Sound: off</button>
+            <button class="hud__button" type="button" id="reset-button">Reset progress</button>
+          </div>
+        </div>
+
         <div class="game__stage" id="stage">
           <canvas class="game__canvas" id="town" tabindex="0" aria-label="Sinan's Town game map. Move with the arrow keys or W A S D. Press Enter or Space near a building to open it."></canvas>
 
@@ -36,6 +49,10 @@
             <button class="prompt__button" type="button" id="prompt-button">
               <kbd>Enter</kbd> to open <strong id="prompt-place"></strong>
             </button>
+          </div>
+
+          <div class="bubble" id="bubble" role="status">
+            <p><strong>Golden robot:</strong> <span id="bubble-text"></span></p>
           </div>
 
           <div class="start" id="start-screen">
@@ -62,6 +79,33 @@
     </div>
     <div class="panel__body" id="panel-body"></div>
   </dialog>
+
+  <dialog class="panel" id="end-screen" role="dialog" aria-modal="true" aria-labelledby="end-title">
+    <div class="panel__head">
+      <div>
+        <p class="panel__kicker">Sinan's Town</p>
+        <h2 class="panel__title" id="end-title">Town explored!</h2>
+      </div>
+      <button class="panel__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
+    </div>
+    <div class="panel__body">
+      <div class="card summary">
+        <h3 class="card__title" id="end-name"></h3>
+        <p id="end-tagline"></p>
+        <p class="entries__year" id="end-stats"></p>
+        <ul class="tags" id="end-sections" role="list" aria-label="Sections discovered"></ul>
+        <h4>Achievements</h4>
+        <ul class="summary__achievements" id="end-achievements"></ul>
+      </div>
+      <div class="summary__actions">
+        <a class="btn btn--primary" id="end-github" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="btn btn--secondary" href="projects.html">Projects</a>
+        <button class="btn btn--secondary" type="button" data-close>Keep exploring</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
   <footer id="site-footer"></footer>
 </body>

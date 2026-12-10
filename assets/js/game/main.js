@@ -1,7 +1,10 @@
 // main.js - game loop and state
 
+import { createAudio } from "./audio.js";
 import { createInput } from "./input.js";
 import { createPlayer } from "./player.js";
+import { createProgress, TOTAL, XP_PER_SECTION } from "./progress.js";
+import { createRobot, nextJoke } from "./robot.js";
 import { SECTIONS, getSection } from "./sections.js";
 import { createUI } from "./ui.js";
 import {
@@ -25,14 +28,18 @@ const bufferCtx = buffer.getContext("2d");
 const colors = readColors();
 const ground = createGround(colors);
 const props = createProps(colors);
-const titles = Object.fromEntries(SECTIONS.map((section) => [section.id, section.title]));
+const progress = createProgress();
+const audio = createAudio();
 
 export const game = {
   mode: "start", // "start" | "playing" | "panel"
   frames: 0,
   player: createPlayer(SPAWN, colors.accent),
   camera: { x: 0, y: 0 },
-  near: null // id of the building the player is standing at
+  near: null, // id of the building the player is standing at
+  progress,
+  audio,
+  robot: null
 };
 
 const input = createInput({
@@ -41,20 +48,93 @@ const input = createInput({
   onInteract: openNearby
 });
 
+let waitingToasts = []; // achievements earned while a dialog covers the page
+let modeBeforeSummary = "playing";
+
 const ui = createUI({
   onPrompt: openNearby,
   onPanelClose: () => {
-    game.mode = "playing";
-    canvas.focus({ preventScroll: true });
+    resume("playing");
+    if (progress.complete && !progress.state.endShown) showSummary();
+    else flushToasts();
+  },
+  onEndClose: () => {
+    resume(modeBeforeSummary);
+    flushToasts();
+  },
+  onSummary: showSummary,
+  onSound: () => audio.toggle(),
+  onReset: resetProgress,
+  onPointerUsed: () => {
+    if (game.mode === "playing") canvas.focus({ preventScroll: true });
   }
 });
 
-function openNearby() {
-  if (game.mode !== "playing" || !game.near) return;
+const robot = createRobot({
+  reducedMotion,
+  onFound: () => {
+    const fresh = progress.findRobot();
+    ui.showJoke(nextJoke(progress.state));
+    progress.save();
+    audio.play("robot");
+    waitingToasts.push(...fresh);
+    flushToasts();
+  },
+  onLeave: () => ui.hideJoke()
+});
+game.robot = robot;
+
+// ---------- Actions ----------
+function resume(mode) {
+  game.mode = mode;
+  if (mode === "playing") canvas.focus({ preventScroll: true });
+}
+
+function pause() {
   game.mode = "panel";
   input.clear();
   game.player.moving = false;
+}
+
+function openNearby() {
+  if (game.mode !== "playing" || !game.near) return;
+  pause();
+  waitingToasts.push(...progress.discover(game.near));
+  updateHUD();
+  audio.play("open");
   ui.openPanel(getSection(game.near));
+}
+
+function flushToasts() {
+  if (!waitingToasts.length) return;
+  waitingToasts.forEach((achievement) => ui.toast(achievement.title, achievement.text));
+  waitingToasts = [];
+  audio.play("achievement");
+}
+
+function showSummary() {
+  modeBeforeSummary = game.mode === "start" ? "start" : "playing";
+  pause();
+  progress.markEndShown();
+  audio.play("win");
+  const { name, tagline, links } = window.PROFILE;
+  ui.openEnd({ name, tagline, links, points: progress.xp, achievements: progress.unlocked() });
+}
+
+function resetProgress() {
+  progress.reset();
+  waitingToasts = [];
+  game.player.reset();
+  robot.reset();
+  ui.hideJoke();
+  ui.clearToasts();
+  Object.assign(game.camera, cameraTarget());
+  updateHUD();
+  ui.toast("Progress reset", "the town is waiting to be explored again");
+}
+
+function updateHUD() {
+  ui.updateHUD({ count: progress.count, total: TOTAL, points: progress.xp, maxPoints: TOTAL * XP_PER_SECTION });
 }
 
 // ---------- Camera ----------
@@ -97,12 +177,18 @@ function render() {
 
   bufferCtx.drawImage(ground, camX, camY, VIEW_W, VIEW_H, 0, 0, VIEW_W, VIEW_H);
   // Things further down the screen are drawn last, so they appear in front
-  [...props, game.player]
+  [...props, robot, game.player]
     .sort((a, b) => a.baseY - b.baseY)
     .forEach((item) => item.draw(bufferCtx, camX, camY, game.player));
+  robot.drawHint(bufferCtx, camX, camY);
 
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(buffer, 0, 0, canvas.width, canvas.height);
+
+  // A tick marks the buildings already visited
+  const titles = Object.fromEntries(
+    SECTIONS.map((s) => [s.id, progress.has(s.id) ? `${s.title} ✓` : s.title])
+  );
   drawSigns(ctx, {
     camX, camY, colors, titles,
     scale: canvas.width / VIEW_W,
@@ -112,7 +198,10 @@ function render() {
 
 // ---------- Loop ----------
 function update(dt) {
-  if (game.mode === "playing") game.player.update(dt, input.movement());
+  if (game.mode === "playing") {
+    game.player.update(dt, input.movement());
+    robot.update(dt, game.player);
+  }
   game.near = nearbyBuilding(game.player.x, game.player.y)?.id ?? null;
   ui.setPrompt(game.mode === "playing" && game.near ? getSection(game.near) : null);
   moveCamera(dt);
@@ -153,13 +242,13 @@ document.addEventListener("visibilitychange", () => {
 
 // ---------- Start ----------
 startButton.addEventListener("click", () => {
-  game.mode = "playing";
   startScreen.hidden = true;
-  canvas.focus({ preventScroll: true });
+  resume("playing");
 });
 
 document.getElementById("boot-note").remove();
 root.hidden = false;
+updateHUD();
 Object.assign(game.camera, cameraTarget());
 new ResizeObserver(resize).observe(canvas);
 watchPixelRatio();
