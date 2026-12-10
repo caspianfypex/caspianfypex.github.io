@@ -17,6 +17,9 @@ const canvas = document.getElementById("town");
 const ctx = canvas.getContext("2d");
 const startScreen = document.getElementById("start-screen");
 const startButton = document.getElementById("start-button");
+const skipButton = document.getElementById("skip-button");
+const actionButton = document.getElementById("action-button");
+const smallScreen = window.matchMedia("(pointer: coarse), (max-width: 48rem)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // The world is drawn at its logical size, then scaled up with hard pixel edges
@@ -33,6 +36,7 @@ const audio = createAudio();
 
 export const game = {
   mode: "start", // "start" | "playing" | "panel"
+  plain: false, // true while the plain resume is shown instead of the game
   frames: 0,
   player: createPlayer(SPAWN, colors.accent),
   camera: { x: 0, y: 0 },
@@ -44,9 +48,11 @@ export const game = {
 
 const input = createInput({
   root,
-  isActive: () => game.mode === "playing",
+  isActive: () => game.mode === "playing" && !game.plain,
   onInteract: openNearby
 });
+input.bindDpad(document.getElementById("dpad"));
+actionButton.addEventListener("click", openNearby);
 
 let waitingToasts = []; // achievements earned while a dialog covers the page
 let modeBeforeSummary = "playing";
@@ -235,7 +241,22 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     stopLoop();
     input.clear();
+  } else if (!game.plain) {
+    startLoop();
+  }
+});
+
+// ---------- Plain resume ----------
+skipButton.addEventListener("click", () => {
+  game.plain = !game.plain;
+  ui.setPlainResume(game.plain);
+  if (game.plain) {
+    stopLoop();
+    input.clear();
+    ui.hideJoke();
+    robot.reset();
   } else {
+    resize();
     startLoop();
   }
 });
@@ -244,10 +265,13 @@ document.addEventListener("visibilitychange", () => {
 startButton.addEventListener("click", () => {
   startScreen.hidden = true;
   resume("playing");
+  // Bring the map and the touch controls into view together
+  if (smallScreen.matches) root.scrollIntoView({ block: "nearest" });
 });
 
 document.getElementById("boot-note").remove();
 root.hidden = false;
+skipButton.hidden = false;
 updateHUD();
 Object.assign(game.camera, cameraTarget());
 new ResizeObserver(resize).observe(canvas);

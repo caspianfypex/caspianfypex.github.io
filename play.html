@@ -23,6 +23,7 @@
     <div class="container play">
       <div class="play__head">
         <h1>Play my resume</h1>
+        <button class="btn btn--secondary" type="button" id="skip-button" hidden>Skip game: view plain resume</button>
       </div>
 
       <!-- Removed by the game once it has loaded (ES modules do not run from file://) -->
@@ -42,12 +43,13 @@
           </div>
         </div>
 
+        <div class="arena">
         <div class="game__stage" id="stage">
           <canvas class="game__canvas" id="town" tabindex="0" aria-label="Sinan's Town game map. Move with the arrow keys or W A S D. Press Enter or Space near a building to open it."></canvas>
 
           <div class="prompt" id="prompt" role="status">
             <button class="prompt__button" type="button" id="prompt-button">
-              <kbd>Enter</kbd> to open <strong id="prompt-place"></strong>
+              <span class="for-keys"><kbd>Enter</kbd> to open</span><span class="for-touch">Tap to open</span> <strong id="prompt-place"></strong>
             </button>
           </div>
 
@@ -57,7 +59,8 @@
 
           <div class="start" id="start-screen">
             <h2 class="start__title">Sinan Tahirov: Sinan's Town</h2>
-            <dl class="start__controls">
+            <p class="start__controls for-touch">Walk with the arrow pad. Tap <strong>Open</strong> next to a building.</p>
+            <dl class="start__controls for-keys">
               <div><dt><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk</dd></div>
               <div><dt><kbd>Enter</kbd> or <kbd>Space</kbd></dt><dd>Open a building</dd></div>
               <div><dt><kbd>Esc</kbd></dt><dd>Close a panel</dd></div>
@@ -65,7 +68,22 @@
             <button class="btn btn--primary" type="button" id="start-button">Start exploring</button>
           </div>
         </div>
+
+        <!-- On-screen controls for touch screens -->
+        <div class="touch" id="touch">
+          <div class="dpad" id="dpad" role="group" aria-label="Walk">
+            <button class="dpad__button dpad__button--up" type="button" data-direction="up" aria-label="Walk up">&#9650;</button>
+            <button class="dpad__button dpad__button--left" type="button" data-direction="left" aria-label="Walk left">&#9664;</button>
+            <button class="dpad__button dpad__button--right" type="button" data-direction="right" aria-label="Walk right">&#9654;</button>
+            <button class="dpad__button dpad__button--down" type="button" data-direction="down" aria-label="Walk down">&#9660;</button>
+          </div>
+          <button class="touch__action" type="button" id="action-button">Open</button>
+        </div>
+        </div>
       </div>
+
+      <!-- The same sections as the game, as normal HTML (filled from profile.js) -->
+      <div class="plain" id="plain-resume" tabindex="-1" aria-label="Plain resume" role="region" hidden></div>
     </div>
   </main>
 

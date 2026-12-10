@@ -444,3 +444,161 @@ html:has(.panel[open]) {
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+
+/* ---------- Touch controls ---------- */
+.touch {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-2) 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 3.25rem);
+  grid-template-rows: repeat(3, 3.25rem);
+  touch-action: none; /* dragging on the pad must not scroll the page */
+}
+
+.dpad__button,
+.touch__action {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  touch-action: none;
+}
+
+.dpad__button {
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+}
+
+.dpad__button:active,
+.touch__action:active {
+  background: var(--color-accent-soft);
+}
+
+.dpad__button--up { grid-area: 1 / 2; }
+.dpad__button--left { grid-area: 2 / 1; }
+.dpad__button--right { grid-area: 2 / 3; }
+.dpad__button--down { grid-area: 3 / 2; }
+
+.touch__action {
+  width: 5rem;
+  height: 5rem;
+  margin-right: var(--space-3);
+  font-weight: 600;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+
+.touch__action.is-ready {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.for-touch {
+  display: none;
+}
+
+/* Touch screens and narrow windows */
+@media (pointer: coarse), (max-width: 48rem) {
+  .touch {
+    display: flex;
+  }
+
+  .game:has(.start:not([hidden])) .touch {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .for-keys,
+  dl.for-keys {
+    display: none;
+  }
+
+  .for-touch {
+    display: block;
+  }
+
+  .prompt .for-touch {
+    display: inline;
+  }
+
+  .panel__close kbd {
+    display: none; /* no Esc key on a touch screen */
+  }
+}
+
+/* Phones held sideways: controls sit on top of the map */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 34rem) {
+  .game {
+    max-width: calc((100vh - var(--header-height) - 1rem) * 1.6);
+  }
+
+  .arena {
+    position: relative;
+  }
+
+  .touch {
+    position: absolute;
+    inset: auto 0 0 0;
+    align-items: flex-end;
+    padding: var(--space-2);
+    pointer-events: none;
+  }
+
+  .dpad,
+  .touch__action {
+    pointer-events: auto;
+    opacity: 0.85;
+  }
+
+  .dpad {
+    grid-template-columns: repeat(3, 2.75rem);
+    grid-template-rows: repeat(3, 2.75rem);
+  }
+
+  .prompt {
+    bottom: auto;
+    top: var(--space-2);
+  }
+}
+
+/* ---------- Plain resume ---------- */
+.plain {
+  display: flex;
+  flex-direction: column;
+  max-width: 46rem;
+}
+
+.plain[hidden] {
+  display: none;
+}
+
+.plain:focus {
+  outline: none;
+}
+
+.plain__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block: var(--space-7);
+  border-top: 1px solid var(--color-border);
+}
+
+.plain__section .panel__kicker {
+  margin-bottom: calc(var(--space-3) * -1);
+}
+
+.plain__section h2 {
+  font-size: var(--text-2xl);
+}

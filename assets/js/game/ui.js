@@ -1,5 +1,6 @@
 // ui.js - everything drawn with HTML on top of the canvas:
-// prompt, info panels, HUD, achievement toasts, the robot's speech bubble and the end screen
+// prompt, info panels, HUD, achievement toasts, the robot's speech bubble, the end screen
+// and the plain resume
 // (the start screen is plain HTML in play.html)
 
 import { SECTIONS } from "./sections.js";
@@ -85,6 +86,7 @@ export function createUI(handlers) {
       promptFor = id;
       byId("prompt-place").textContent = section ? section.building : "";
       prompt.classList.toggle("is-visible", Boolean(section));
+      byId("action-button").classList.toggle("is-ready", Boolean(section));
     },
 
     openPanel(section) {
@@ -102,6 +104,30 @@ export function createUI(handlers) {
       xp.setAttribute("aria-valuemax", maxPoints);
       xp.setAttribute("aria-valuenow", points);
       summaryButton.hidden = count < total;
+    },
+
+    /** Swap between the game and the same sections as ordinary HTML */
+    setPlainResume(show) {
+      const resume = byId("plain-resume");
+      if (show && !resume.childElementCount) {
+        resume.append(
+          ...SECTIONS.map((section) => {
+            const block = el("section", "plain__section");
+            const title = el("h2", "", section.title);
+            title.id = `plain-${section.id}`;
+            block.setAttribute("aria-labelledby", title.id);
+            block.append(el("p", "panel__kicker", section.building), title, ...section.render());
+            return block;
+          })
+        );
+      }
+      resume.hidden = !show;
+      byId("game").hidden = show;
+      byId("skip-button").textContent = show ? "Back to the game" : "Skip game: view plain resume";
+      if (show) {
+        toasts.replaceChildren();
+        resume.focus({ preventScroll: true });
+      }
     },
 
     toast,

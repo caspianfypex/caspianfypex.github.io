@@ -1,4 +1,4 @@
-// input.js - keyboard input (touch controls are added on top of the same state)
+// input.js - keyboard and touch input, both feeding the same movement state
 
 const MOVE_KEYS = {
   ArrowUp: "up", KeyW: "up",
@@ -46,7 +46,40 @@ export function createInput({ root, isActive, onInteract }) {
   window.addEventListener("keyup", (event) => held.delete(event.code));
   window.addEventListener("blur", () => held.clear());
 
+  // On-screen D-pad. The finger can slide from one arrow to another.
+  function bindDpad(pad) {
+    const source = (event) => `pointer-${event.pointerId}`;
+
+    function steer(event) {
+      const button = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-direction]");
+      held.delete(source(event));
+      if (button && pad.contains(button) && isActive()) held.set(source(event), button.dataset.direction);
+    }
+
+    pad.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      pad.setPointerCapture(event.pointerId);
+      steer(event);
+    });
+    pad.addEventListener("pointermove", (event) => {
+      if (pad.hasPointerCapture(event.pointerId)) steer(event);
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+      pad.addEventListener(type, (event) => held.delete(source(event)));
+    }
+    pad.addEventListener("contextmenu", (event) => event.preventDefault()); // long press
+
+    // Screen readers and keyboards "click" a button without a pointer: take a short step
+    pad.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-direction]");
+      if (!button || event.detail > 0 || !isActive()) return;
+      held.set("step", button.dataset.direction);
+      setTimeout(() => held.delete("step"), 250);
+    });
+  }
+
   return {
+    bindDpad,
     /** Current movement as a unit vector, plus the direction pressed last */
     movement() {
       const pressed = [...held.values()];
@@ -58,8 +91,6 @@ export function createInput({ root, isActive, onInteract }) {
       }
       return { x, y, facing: pressed[pressed.length - 1] || null };
     },
-    press(source, direction) { held.set(source, direction); },
-    release(source) { held.delete(source); },
     clear() { held.clear(); }
   };
 }
