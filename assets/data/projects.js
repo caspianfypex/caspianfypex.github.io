@@ -128,3 +128,6 @@ const projects = [
   //   links: [{ label: "", url: "" }]
   // }
 ];
+
+// Also exposed on window so the game's modules can read the same data
+window.projects = projects;

@@ -1,99 +1,88 @@
 // about.js - behaviour specific to the about page
-// The timelines are built from the array below. To edit them, change an entry
-// or add a new one: { type, year, title, detail }.
-//   type:   "education" or "activities" (decides which timeline the entry goes into)
-//   year:   free text shown above the title. Entries with "Present" get a filled dot.
-//   title:  short heading
-//   detail: one line of detail
-// Entries are shown in the order they appear here.
+// Builds the page from window.PROFILE. To change the content, edit
+// assets/data/profile.js (not this file or about.html).
 
 (function () {
   "use strict";
 
-  var timeline = [
-    // ---- Education (newest at the top, oldest at the bottom) ----
-    {
-      type: "education",
-      year: "Fall 2026–Present",
-      title: "Computer Science at ADA University",
-      detail: "BSCS. Interested in AI, Machine Learning, and Backend Engineering."
-    },
-    {
-      type: "education",
-      year: "Jan 2026",
-      title: "Advanced Learning Algorithms",
-      detail: "DeepLearning.AI course."
-    },
-    {
-      type: "education",
-      year: "Dec 2025",
-      title: "Supervised Machine Learning",
-      detail: "DeepLearning.AI course."
-    },
+  var profile = window.PROFILE;
+  if (!profile) return;
 
-    // ---- Activities (newest at the top, oldest at the bottom) ----
-    {
-      type: "activities",
-      year: "2026–Present",
-      title: "Part-time Backend Developer at CROCUSOFT",
-      detail: "Working with Python, FastAPI, PostgreSQL, Redis, and Docker."
-    },
-    {
-      type: "activities",
-      year: "2026",
-      title: "University engineering projects",
-      detail: "LEGO EV3 robotics, logic gates, and programming."
-    },
-    {
-      type: "activities",
-      year: "2026",
-      title: "AI-powered legal document analysis",
-      detail: "Worked on it using RAG, vector databases, and LLMs."
-    },
-    {
-      type: "activities",
-      year: "2026",
-      title: "Car Price Prediction",
-      detail: "A machine-learning-based car price prediction project using real-world automotive data."
-    },
-    {
-      type: "activities",
-      year: "2025–Present",
-      title: "Gym training",
-      detail: "Regular gym training and personal fitness development."
-    }
-  ];
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
 
-  function createItem(entry) {
-    var li = document.createElement("li");
-    li.className = "timeline__item";
+  function timelineItem(entry) {
+    var li = el("li", "timeline__item");
     if (/present/i.test(entry.year)) li.classList.add("is-current");
-
-    var year = document.createElement("p");
-    year.className = "timeline__year";
-    year.textContent = entry.year;
-
-    var title = document.createElement("h3");
-    title.className = "timeline__title";
-    title.textContent = entry.title;
-
-    var detail = document.createElement("p");
-    detail.className = "timeline__detail";
-    detail.textContent = entry.detail;
-
-    li.append(year, title, detail);
+    li.append(
+      el("p", "timeline__year", entry.year),
+      el("h3", "timeline__title", entry.title),
+      el("p", "timeline__detail", entry.detail)
+    );
     return li;
   }
 
+  function tagList(items) {
+    var list = el("ul", "tags");
+    list.setAttribute("role", "list");
+    items.forEach(function (item) { list.appendChild(el("li", "tag", item)); });
+    return list;
+  }
+
+  function skillsGroup(title, content) {
+    var group = el("div", "skills__group");
+    group.append(el("h3", "", title), content);
+    return group;
+  }
+
+  function renderIntro() {
+    var intro = document.querySelector("[data-profile='intro']");
+    if (intro) intro.textContent = profile.intro;
+  }
+
   function renderTimelines() {
-    var lists = document.querySelectorAll("[data-timeline]");
-    lists.forEach(function (list) {
-      var type = list.getAttribute("data-timeline");
-      timeline
-        .filter(function (entry) { return entry.type === type; })
-        .forEach(function (entry) { list.appendChild(createItem(entry)); });
+    document.querySelectorAll("[data-timeline]").forEach(function (list) {
+      var entries = profile[list.getAttribute("data-timeline")] || [];
+      entries.forEach(function (entry) { list.appendChild(timelineItem(entry)); });
     });
   }
 
+  function renderSkills() {
+    var root = document.querySelector("[data-profile='skills']");
+    if (!root) return;
+
+    var technical = el("dl", "skills__list");
+    profile.skills.technical.forEach(function (entry) {
+      var row = el("div");
+      var value = el("dd");
+      value.appendChild(tagList(entry.items));
+      row.append(el("dt", "", entry.group), value);
+      technical.appendChild(row);
+    });
+
+    root.append(
+      skillsGroup("Technical", technical),
+      skillsGroup("Other", tagList(profile.skills.other)),
+      skillsGroup("Languages", tagList(profile.languages))
+    );
+  }
+
+  function renderFunFacts() {
+    var list = document.querySelector("[data-profile='fun-facts']");
+    if (!list) return;
+    profile.funFacts.forEach(function (fact) {
+      var card = el("li", "card");
+      card.append(el("h3", "card__title", fact.title), el("p", "", fact.text));
+      list.appendChild(card);
+    });
+  }
+
+  renderIntro();
   renderTimelines();
+  renderSkills();
+  renderFunFacts();
 })();
