@@ -2,7 +2,8 @@
 
 import { createInput } from "./input.js";
 import { createPlayer } from "./player.js";
-import { SECTIONS } from "./sections.js";
+import { SECTIONS, getSection } from "./sections.js";
+import { createUI } from "./ui.js";
 import {
   SPAWN, VIEW_W, VIEW_H, WORLD_W, WORLD_H,
   createGround, createProps, drawSigns, nearbyBuilding, readColors
@@ -27,7 +28,7 @@ const props = createProps(colors);
 const titles = Object.fromEntries(SECTIONS.map((section) => [section.id, section.title]));
 
 export const game = {
-  mode: "start", // "start" | "playing"
+  mode: "start", // "start" | "playing" | "panel"
   frames: 0,
   player: createPlayer(SPAWN, colors.accent),
   camera: { x: 0, y: 0 },
@@ -37,8 +38,24 @@ export const game = {
 const input = createInput({
   root,
   isActive: () => game.mode === "playing",
-  onInteract: () => {}
+  onInteract: openNearby
 });
+
+const ui = createUI({
+  onPrompt: openNearby,
+  onPanelClose: () => {
+    game.mode = "playing";
+    canvas.focus({ preventScroll: true });
+  }
+});
+
+function openNearby() {
+  if (game.mode !== "playing" || !game.near) return;
+  game.mode = "panel";
+  input.clear();
+  game.player.moving = false;
+  ui.openPanel(getSection(game.near));
+}
 
 // ---------- Camera ----------
 function cameraTarget() {
@@ -97,6 +114,7 @@ function render() {
 function update(dt) {
   if (game.mode === "playing") game.player.update(dt, input.movement());
   game.near = nearbyBuilding(game.player.x, game.player.y)?.id ?? null;
+  ui.setPrompt(game.mode === "playing" && game.near ? getSection(game.near) : null);
   moveCamera(dt);
 }
 

@@ -32,6 +32,12 @@
         <div class="game__stage" id="stage">
           <canvas class="game__canvas" id="town" tabindex="0" aria-label="Sinan's Town game map. Move with the arrow keys or W A S D. Press Enter or Space near a building to open it."></canvas>
 
+          <div class="prompt" id="prompt" role="status">
+            <button class="prompt__button" type="button" id="prompt-button">
+              <kbd>Enter</kbd> to open <strong id="prompt-place"></strong>
+            </button>
+          </div>
+
           <div class="start" id="start-screen">
             <h2 class="start__title">Sinan Tahirov: Sinan's Town</h2>
             <dl class="start__controls">
@@ -45,6 +51,17 @@
       </div>
     </div>
   </main>
+
+  <dialog class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <div class="panel__head">
+      <div>
+        <p class="panel__kicker" id="panel-building"></p>
+        <h2 class="panel__title" id="panel-title"></h2>
+      </div>
+      <button class="panel__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
+    </div>
+    <div class="panel__body" id="panel-body"></div>
+  </dialog>
 
   <footer id="site-footer"></footer>
 </body>
