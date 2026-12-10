@@ -1,1 +1,320 @@
 /* projects.css - styles specific to the projects page */
+
+.projects-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-7) var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .projects-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-block: var(--space-8) var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--space-6);
+  }
+
+  .projects-head h1 {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* ---------- Filter buttons ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  transition: background-color var(--duration) var(--ease),
+              border-color var(--duration) var(--ease),
+              color var(--duration) var(--ease);
+}
+
+.filter:hover {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* ---------- Card grid: 1 / 2 / 3 columns ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration) var(--ease),
+              box-shadow var(--duration) var(--ease),
+              border-color var(--duration) var(--ease);
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.project-card__title {
+  font-size: var(--text-xl);
+}
+
+.project-card__button {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+/* Stretch the title button over the whole card so any click opens it */
+.project-card__button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-card__button:focus-visible {
+  outline: none;
+}
+
+.project-card:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.project-card__summary {
+  color: var(--color-ink-soft);
+}
+
+.project-card .tags {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-meta span + span::before {
+  content: "·";
+  margin-right: var(--space-3);
+}
+
+/* Missing content marker */
+.is-todo {
+  background: #fbefc9;
+  color: #5c4400;
+  border-radius: var(--radius-sm);
+}
+
+p.is-todo {
+  width: fit-content;
+  padding: 0 var(--space-2);
+}
+
+/* ---------- Image frame + fallback ---------- */
+.media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-surface-alt);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+}
+
+.media__placeholder svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* ---------- Detail pop-up ---------- */
+.dialog {
+  width: min(52rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.dialog::backdrop {
+  background: rgba(20, 28, 23, 0.55);
+}
+
+/* Stop the page behind from scrolling while the pop-up is open */
+html:has(.dialog[open]) {
+  overflow: hidden;
+}
+
+/* Close button stays visible while the content scrolls */
+.dialog__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dialog__close {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.dialog__close:hover {
+  background: var(--color-surface-alt);
+}
+
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.detail__title {
+  font-size: var(--text-2xl);
+}
+
+.detail__section {
+  width: 100%;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.detail__section h3 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.gallery {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery .media {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Show whole photos in the gallery, including portrait ones */
+.gallery .media img {
+  object-fit: contain;
+}
+
+.detail__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (min-width: 40rem) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dialog__body {
+    padding: var(--space-6) var(--space-7) var(--space-7);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: rise 250ms var(--ease);
+  }
+}

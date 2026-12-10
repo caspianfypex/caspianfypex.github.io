@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Sinan Tahirov Portfolio</title>
-  <meta name="description" content="A collection of projects built by Sinan Tahirov with HTML, CSS and JavaScript.">
+  <meta name="description" content="Projects by Sinan Tahirov, including logic gates, Hour of Code and robotics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
@@ -21,7 +21,27 @@
   <header id="site-header"></header>
 
   <main id="main-content" tabindex="-1">
+    <div class="container">
+      <div class="projects-head">
+        <h1>Projects</h1>
+        <!-- Filter buttons are built from the tags in assets/data/projects.js -->
+        <div class="filters" id="project-filters" role="group" aria-label="Filter projects by tag"></div>
+      </div>
+
+      <p class="visually-hidden" id="project-status" role="status"></p>
+
+      <!-- Cards are built by assets/js/projects.js: add projects in assets/data/projects.js, not here -->
+      <ul class="project-grid" id="project-grid" role="list"></ul>
+      <noscript><p>The project list needs JavaScript to display.</p></noscript>
+    </div>
   </main>
+
+  <dialog class="dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="dialog__bar">
+      <button class="dialog__close" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="dialog__body" id="project-dialog-body"></div>
+  </dialog>
 
   <footer id="site-footer"></footer>
 </body>
