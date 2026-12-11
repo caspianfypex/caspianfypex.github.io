@@ -1,12 +1,12 @@
 // robot.js - the Easter egg: a tiny golden robot hiding behind the big oak
 
-export const HIDE_SPOT = { x: 192, y: 76 };  // behind the oak
-export const OUT_SPOT = { x: 226, y: 104 };  // where it pops out to
+const HIDE_SPOT = { x: 192, y: 76 }; // behind the oak
+const OUT_SPOT = { x: 226, y: 104 }; // where it pops out to
 const FIND_RADIUS = 26;
 const LEAVE_RADIUS = 72;
 const POP_SECONDS = 0.45;
 
-export const JOKES = [
+const JOKES = [
   "Why do programmers prefer dark mode? Because light attracts bugs.",
   "I would tell you a UDP joke, but you might not get it.",
   "There are 10 kinds of people: those who understand binary and those who don't.",
@@ -53,29 +53,31 @@ export function createRobot({ reducedMotion, onFound, onLeave }) {
       ctx.fillStyle = color;
       ctx.fillRect(x + rx, y + ry, w, h);
     };
-    rect("#2a2d2b", -1, -18, 2, 3);                       // antenna
+    rect("#2a2d2b", -1, -18, 2, 3); // antenna
     rect("#e0574a", -1, -19, 2, 2);
-    rect("#2a2d2b", -6, -15, 12, 9);                      // head
+    rect("#2a2d2b", -6, -15, 12, 9); // head
     rect("#f2c14e", -5, -14, 10, 7);
     rect("#ffe29a", -5, -14, 10, 2);
-    rect("#2a2d2b", -3, -11, 2, 2);                       // eyes
+    rect("#2a2d2b", -3, -11, 2, 2); // eyes
     rect("#2a2d2b", 1, -11, 2, 2);
-    rect("#2a2d2b", -5, -6, 10, 6);                       // body
+    rect("#2a2d2b", -5, -6, 10, 6); // body
     rect("#d9a441", -4, -6, 8, 5);
     rect("#ffe29a", -1, -4, 2, 2);
-    rect("#2a2d2b", -4, 0, 3, 2);                         // feet
+    rect("#2a2d2b", -4, 0, 3, 2); // feet
     rect("#2a2d2b", 1, 0, 3, 2);
-    rect("#d9a441", -7, -5, 2, 4);                        // left arm
-    if (armUp === 0) rect("#d9a441", 5, -5, 2, 4);        // right arm down
+    rect("#d9a441", -7, -5, 2, 4); // left arm
+    if (armUp === 0)
+      rect("#d9a441", 5, -5, 2, 4); // right arm down
     else {
       rect("#d9a441", 5, -8, 2, 4);
-      rect("#d9a441", armUp === 1 ? 6 : 8, -12, 2, 5);    // waving hand
+      rect("#d9a441", armUp === 1 ? 6 : 8, -12, 2, 5); // waving hand
     }
   }
 
   return {
-    get mode() { return mode; },
-    get baseY() { return position.y; },
+    get baseY() {
+      return position.y;
+    },
 
     reset() {
       mode = "hidden";

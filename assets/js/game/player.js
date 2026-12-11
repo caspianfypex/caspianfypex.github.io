@@ -2,8 +2,8 @@
 
 import { collides } from "./world.js";
 
-const SPEED = 80;        // logical pixels per second
-const BODY_W = 10;       // collision box around the feet
+const SPEED = 80; // logical pixels per second
+const BODY_W = 10; // collision box around the feet
 const BODY_H = 6;
 const STEPS_PER_SECOND = 7;
 
@@ -74,8 +74,16 @@ function drawSprite(rows, colors, mirrored) {
 // For each direction: the standing frame and the two walking frames
 function createSprites(accent) {
   const colors = {
-    h: "#3a2a20", s: "#e8b48a", S: "#e8b48a", e: "#2a2d2b", m: "#b5705a",
-    g: accent, y: "#e5b84b", p: "#2f3a4a", o: "#faf7f2", b: "#a8683c"
+    h: "#3a2a20",
+    s: "#e8b48a",
+    S: "#e8b48a",
+    e: "#2a2d2b",
+    m: "#b5705a",
+    g: accent,
+    y: "#e5b84b",
+    p: "#2f3a4a",
+    o: "#faf7f2",
+    b: "#a8683c"
   };
   const make = (head, legs, mirrored = false) => drawSprite([...head, ...legs], colors, mirrored);
   const flip = (legs) => legs.map((row) => [...row].reverse().join(""));
@@ -97,7 +105,9 @@ export function createPlayer(spawn, accent) {
     moving: false,
     walkTime: 0,
 
-    get baseY() { return this.y; },
+    get baseY() {
+      return this.y;
+    },
 
     reset() {
       this.x = spawn.x;

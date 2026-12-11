@@ -2,34 +2,32 @@
 // Renders filter buttons, cards and the detail pop-up from the `projects` array
 // in assets/data/projects.js. All text is set with textContent, never innerHTML.
 
-(function () {
+(() => {
   "use strict";
 
-  var ALL = "All";
+  const ALL = "All";
 
-  var grid = document.getElementById("project-grid");
-  var filterBar = document.getElementById("project-filters");
-  var status = document.getElementById("project-status");
-  var dialog = document.getElementById("project-dialog");
-  var dialogBody = document.getElementById("project-dialog-body");
+  const grid = document.getElementById("project-grid");
+  const filterBar = document.getElementById("project-filters");
+  const status = document.getElementById("project-status");
+  const dialog = document.getElementById("project-dialog");
+  const dialogBody = document.getElementById("project-dialog-body");
 
   if (!grid || !filterBar || !dialog) return;
 
-  var data = typeof projects !== "undefined" && Array.isArray(projects) ? projects : [];
-  var lastTrigger = null;
+  const data = typeof projects !== "undefined" && Array.isArray(projects) ? projects : [];
+  let lastTrigger = null;
 
   // ---------- Small DOM helpers ----------
   function el(tag, className, text) {
-    var node = document.createElement(tag);
+    const node = document.createElement(tag);
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
-    // Highlight missing content so it is easy to find
-    if (typeof text === "string" && text.indexOf("TODO") === 0) node.classList.add("is-todo");
     return node;
   }
 
   function placeholder(label) {
-    var box = el("div", "media__placeholder");
+    const box = el("div", "media__placeholder");
     box.setAttribute("role", "img");
     box.setAttribute("aria-label", label ? "Image unavailable: " + label : "No image");
     box.innerHTML =
@@ -41,16 +39,16 @@
 
   // A fixed-ratio frame holding a lazy image, with a placeholder if it fails
   function media(image) {
-    var frame = el("div", "media");
+    const frame = el("div", "media");
     if (!image || !image.src) {
       frame.appendChild(placeholder(""));
       return frame;
     }
-    var img = document.createElement("img");
+    const img = document.createElement("img");
     img.alt = image.alt || "";
     img.loading = "lazy";
     img.decoding = "async";
-    img.addEventListener("error", function () {
+    img.addEventListener("error", () => {
       frame.replaceChildren(placeholder(image.alt || "project image"));
     });
     img.src = image.src; // set last, so loading="lazy" and the handler apply
@@ -59,16 +57,16 @@
   }
 
   function tagList(tags) {
-    var list = el("ul", "tags");
+    const list = el("ul", "tags");
     list.setAttribute("role", "list");
-    (tags || []).forEach(function (tag) {
+    (tags || []).forEach((tag) => {
       list.appendChild(el("li", "tag", tag));
     });
     return list;
   }
 
   function metaLine(project) {
-    var line = el("p", "project-meta");
+    const line = el("p", "project-meta");
     if (project.course) line.appendChild(el("span", "", project.course));
     if (project.date) line.appendChild(el("span", "", project.date));
     return line;
@@ -76,24 +74,19 @@
 
   // ---------- Cards ----------
   function createCard(project) {
-    var item = el("li", "project-card");
+    const item = el("li", "project-card");
     item.dataset.tags = JSON.stringify(project.tags || []);
 
-    var body = el("div", "project-card__body");
+    const body = el("div", "project-card__body");
 
-    var heading = el("h2", "project-card__title");
-    var button = el("button", "project-card__button", project.title);
+    const heading = el("h2", "project-card__title");
+    const button = el("button", "project-card__button", project.title);
     button.type = "button";
     button.setAttribute("aria-haspopup", "dialog");
-    button.addEventListener("click", function () { openProject(project, button); });
+    button.addEventListener("click", () => openProject(project, button));
     heading.appendChild(button);
 
-    body.append(
-      metaLine(project),
-      heading,
-      el("p", "project-card__summary", project.summary),
-      tagList(project.tags)
-    );
+    body.append(metaLine(project), heading, el("p", "project-card__summary", project.summary), tagList(project.tags));
 
     item.append(media(project.images && project.images[0]), body);
     return item;
@@ -101,9 +94,9 @@
 
   // ---------- Filters ----------
   function uniqueTags() {
-    var seen = [];
-    data.forEach(function (project) {
-      (project.tags || []).forEach(function (tag) {
+    const seen = [];
+    data.forEach((project) => {
+      (project.tags || []).forEach((tag) => {
         if (seen.indexOf(tag) === -1) seen.push(tag);
       });
     });
@@ -111,13 +104,13 @@
   }
 
   function applyFilter(tag) {
-    var shown = 0;
-    Array.prototype.forEach.call(grid.children, function (card) {
-      var match = tag === ALL || JSON.parse(card.dataset.tags).indexOf(tag) !== -1;
+    let shown = 0;
+    [...grid.children].forEach((card) => {
+      const match = tag === ALL || JSON.parse(card.dataset.tags).includes(tag);
       card.hidden = !match;
       if (match) shown += 1;
     });
-    Array.prototype.forEach.call(filterBar.children, function (button) {
+    [...filterBar.children].forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.tag === tag));
     });
     // Announced to screen readers
@@ -125,19 +118,19 @@
   }
 
   function renderFilters() {
-    [ALL].concat(uniqueTags()).forEach(function (tag) {
-      var button = el("button", "filter", tag);
+    [ALL].concat(uniqueTags()).forEach((tag) => {
+      const button = el("button", "filter", tag);
       button.type = "button";
       button.dataset.tag = tag;
       button.setAttribute("aria-pressed", String(tag === ALL));
-      button.addEventListener("click", function () { applyFilter(tag); });
+      button.addEventListener("click", () => applyFilter(tag));
       filterBar.appendChild(button);
     });
   }
 
   // ---------- Detail pop-up ----------
   function section(title, content) {
-    var wrap = el("section", "detail__section");
+    const wrap = el("section", "detail__section");
     wrap.append(el("h3", "", title), content);
     return wrap;
   }
@@ -145,7 +138,7 @@
   function openProject(project, trigger) {
     lastTrigger = trigger;
 
-    var title = el("h2", "detail__title", project.title);
+    const title = el("h2", "detail__title", project.title);
     title.id = "project-dialog-title";
 
     dialogBody.replaceChildren(
@@ -160,10 +153,10 @@
     }
 
     if (project.images && project.images.length) {
-      var gallery = el("ul", "gallery");
+      const gallery = el("ul", "gallery");
       gallery.setAttribute("role", "list");
-      project.images.forEach(function (image) {
-        var item = el("li");
+      project.images.forEach((image) => {
+        const item = el("li");
         item.appendChild(media(image));
         gallery.appendChild(item);
       });
@@ -171,9 +164,9 @@
     }
 
     if (project.links && project.links.length) {
-      var links = el("div", "detail__links");
-      project.links.forEach(function (link) {
-        var anchor = el("a", "btn btn--primary", link.label);
+      const links = el("div", "detail__links");
+      project.links.forEach((link) => {
+        const anchor = el("a", "btn btn--primary", link.label);
         anchor.href = link.url;
         anchor.target = "_blank";
         anchor.rel = "noopener";
@@ -188,12 +181,12 @@
     dialog.scrollTop = 0;
   }
 
-  dialog.querySelector("[data-close]").addEventListener("click", function () {
+  dialog.querySelector("[data-close]").addEventListener("click", () => {
     dialog.close();
   });
 
   // Return focus to the card that opened the pop-up
-  dialog.addEventListener("close", function () {
+  dialog.addEventListener("close", () => {
     if (lastTrigger) lastTrigger.focus();
   });
 
@@ -204,6 +197,6 @@
     return;
   }
 
-  data.forEach(function (project) { grid.appendChild(createCard(project)); });
+  data.forEach((project) => grid.appendChild(createCard(project)));
   renderFilters();
 })();

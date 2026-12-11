@@ -156,18 +156,16 @@
   list-style: none;
 }
 
-@media (min-width: 40rem) {
+/* Two columns only where each card gets a comfortable width */
+@media (min-width: 40rem) and (max-width: 47.99rem), (min-width: 64rem) {
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: var(--space-5);
   }
 
   /* Stagger the second column a little for a less rigid grid */
   .facts > :nth-child(even) {
     transform: translateY(var(--space-5));
-  }
-
-  .facts {
-    padding-bottom: var(--space-5);
   }
 }
 
@@ -182,6 +180,11 @@
   background: var(--color-accent);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
+}
+
+/* The default green focus ring is hard to see on the green panel */
+.cta :focus-visible {
+  outline-color: var(--color-on-accent);
 }
 
 .cta__title {

@@ -8,8 +8,16 @@ import { createRobot, nextJoke } from "./robot.js";
 import { SECTIONS, getSection } from "./sections.js";
 import { createUI } from "./ui.js";
 import {
-  SPAWN, VIEW_W, VIEW_H, WORLD_W, WORLD_H,
-  createGround, createProps, drawSigns, nearbyBuilding, readColors
+  SPAWN,
+  VIEW_W,
+  VIEW_H,
+  WORLD_W,
+  WORLD_H,
+  createGround,
+  createProps,
+  drawSigns,
+  nearbyBuilding,
+  readColors
 } from "./world.js";
 
 const root = document.getElementById("game");
@@ -35,15 +43,11 @@ const progress = createProgress();
 const audio = createAudio();
 
 export const game = {
-  mode: "start", // "start" | "playing" | "panel"
+  mode: "start", // "start" | "playing" | "panel" (any dialog)
   plain: false, // true while the plain resume is shown instead of the game
-  frames: 0,
   player: createPlayer(SPAWN, colors.accent),
   camera: { x: 0, y: 0 },
-  near: null, // id of the building the player is standing at
-  progress,
-  audio,
-  robot: null
+  near: null // id of the building the player is standing at
 };
 
 const input = createInput({
@@ -88,7 +92,6 @@ const robot = createRobot({
   },
   onLeave: () => ui.hideJoke()
 });
-game.robot = robot;
 
 // ---------- Actions ----------
 function resume(mode) {
@@ -172,9 +175,14 @@ function resize() {
 
 function watchPixelRatio() {
   // Fires when the window moves to a screen with a different pixel density
-  window
-    .matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
-    .addEventListener("change", () => { resize(); watchPixelRatio(); }, { once: true });
+  window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener(
+    "change",
+    () => {
+      resize();
+      watchPixelRatio();
+    },
+    { once: true }
+  );
 }
 
 function render() {
@@ -192,11 +200,12 @@ function render() {
   ctx.drawImage(buffer, 0, 0, canvas.width, canvas.height);
 
   // A tick marks the buildings already visited
-  const titles = Object.fromEntries(
-    SECTIONS.map((s) => [s.id, progress.has(s.id) ? `${s.title} ✓` : s.title])
-  );
+  const titles = Object.fromEntries(SECTIONS.map((s) => [s.id, progress.has(s.id) ? `${s.title} ✓` : s.title]));
   drawSigns(ctx, {
-    camX, camY, colors, titles,
+    camX,
+    camY,
+    colors,
+    titles,
     scale: canvas.width / VIEW_W,
     dpr: window.devicePixelRatio || 1
   });
@@ -219,7 +228,6 @@ let lastTime = null;
 function frame(now) {
   const dt = lastTime === null ? 0 : Math.min((now - lastTime) / 1000, 0.05);
   lastTime = now;
-  game.frames += 1;
   update(dt);
   render();
   frameId = requestAnimationFrame(frame);

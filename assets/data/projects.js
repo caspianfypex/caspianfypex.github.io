@@ -15,7 +15,6 @@
 //   images       [{ src, alt }] - the first image is the card cover
 //   links        [{ label, url }]
 //
-// Anything starting with "TODO" is highlighted on the page so it is easy to spot.
 // Resize new images to at most 1200px wide and compress them before adding.
 
 const projects = [
@@ -25,8 +24,10 @@ const projects = [
     course: "SITE 1101",
     date: "17.10.2026",
     summary: "Constructed an OR gate with Munir Hazi.",
-    description: "Constructed an OR gate with Munir Hazi, assisted with its explanation in the video, and edited the video using an online video editor.",
-    whatILearned: "Building the OR gate taught me how a logic gate works as a real circuit, not just a truth table. I connected transistors, resistors, buttons, and an LED on a breadboard so that either input turns the LED on. Explaining the circuit on camera and editing the video also taught me how to present a technical idea clearly.",
+    description:
+      "Constructed an OR gate with Munir Hazi, assisted with its explanation in the video, and edited the video using an online video editor.",
+    whatILearned:
+      "Building the OR gate taught me how a logic gate works as a real circuit, not just a truth table. I connected transistors, resistors, buttons, and an LED on a breadboard so that either input turns the LED on. Explaining the circuit on camera and editing the video also taught me how to present a technical idea clearly.",
     tags: ["Course", "Electronics", "Video"],
     images: [
       {
@@ -46,9 +47,7 @@ const projects = [
         alt: "Close-up of the wired circuit on a breadboard with yellow jumper wires, push buttons and a green LED"
       }
     ],
-    links: [
-      { label: "Watch the video on YouTube", url: "https://youtu.be/5c5RCa7e318?si=G7wLpmJkh6_OJ0oH" }
-    ]
+    links: [{ label: "Watch the video on YouTube", url: "https://youtu.be/5c5RCa7e318?si=G7wLpmJkh6_OJ0oH" }]
   },
   {
     id: "hour-of-code",
@@ -56,8 +55,10 @@ const projects = [
     course: "SITE 1101",
     date: "30.11.2026",
     summary: "Explained one level of the ‘Bug Arena’ game to students.",
-    description: "Prepared certificates, gave the introduction and explained one level of the ‘Bug Arena’ game to students, edited the video using a video editor, and participated in narrating the video.",
-    whatILearned: "Teaching the ‘Bug Arena’ game to students taught me to break coding down into simple steps a beginner can follow. Introducing the session and explaining a level made me more confident speaking in front of a class. Preparing the certificates, narrating, and editing the video also strengthened my teamwork.",
+    description:
+      "Prepared certificates, gave the introduction and explained one level of the ‘Bug Arena’ game to students, edited the video using a video editor, and participated in narrating the video.",
+    whatILearned:
+      "Teaching the ‘Bug Arena’ game to students taught me to break coding down into simple steps a beginner can follow. Introducing the session and explaining a level made me more confident speaking in front of a class. Preparing the certificates, narrating, and editing the video also strengthened my teamwork.",
     tags: ["Course", "Teaching", "Video"],
     images: [
       {
@@ -77,9 +78,7 @@ const projects = [
         alt: "The team of presenters standing in a line at the front of the classroom"
       }
     ],
-    links: [
-      { label: "Watch the video on YouTube", url: "https://youtu.be/-L8_PZzoUCA?si=IAhtD5Vh0l88bzWV" }
-    ]
+    links: [{ label: "Watch the video on YouTube", url: "https://youtu.be/-L8_PZzoUCA?si=IAhtD5Vh0l88bzWV" }]
   },
   {
     id: "robotics",
@@ -87,8 +86,10 @@ const projects = [
     course: "SITE 1101",
     date: "28.11.2026",
     summary: "Developed a program with Omar Haziyev and configured motor movements.",
-    description: "Developed the program with Omar Haziyev, configured motor movements, explained the programming, and assisted with recording the video.",
-    whatILearned: "I learned how code turns into real movement. I configured the motors and tested the robot on the track, fixing problems until it behaved correctly. This taught me patience in debugging and in explaining the program.",
+    description:
+      "Developed the program with Omar Haziyev, configured motor movements, explained the programming, and assisted with recording the video.",
+    whatILearned:
+      "I learned how code turns into real movement. I configured the motors and tested the robot on the track, fixing problems until it behaved correctly. This taught me patience in debugging and in explaining the program.",
     tags: ["Course", "Robotics", "Programming", "Video"],
     images: [
       {
@@ -108,25 +109,8 @@ const projects = [
         alt: "Four team members, one of them holding the LEGO EV3 robot and explaining it to the camera"
       }
     ],
-    links: [
-      { label: "Watch the video on YouTube", url: "https://youtu.be/U5otQ8nl5P4?si=D1kTSzwjUaKfU5c9" }
-    ]
+    links: [{ label: "Watch the video on YouTube", url: "https://youtu.be/U5otQ8nl5P4?si=D1kTSzwjUaKfU5c9" }]
   }
-
-  // Optional fourth project: remove the comment marks, add a comma after the
-  // object above, and fill in your own details.
-  // {
-  //   id: "my-project",
-  //   title: "",
-  //   course: "",
-  //   date: "",
-  //   summary: "",
-  //   description: "",
-  //   whatILearned: "",
-  //   tags: ["Web"],
-  //   images: [{ src: "assets/img/projects/project4-1.jpg", alt: "" }],
-  //   links: [{ label: "", url: "" }]
-  // }
 ];
 
 // Also exposed on window so the game's modules can read the same data

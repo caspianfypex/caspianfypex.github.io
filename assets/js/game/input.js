@@ -1,10 +1,14 @@
 // input.js - keyboard and touch input, both feeding the same movement state
 
 const MOVE_KEYS = {
-  ArrowUp: "up", KeyW: "up",
-  ArrowDown: "down", KeyS: "down",
-  ArrowLeft: "left", KeyA: "left",
-  ArrowRight: "right", KeyD: "right"
+  ArrowUp: "up",
+  KeyW: "up",
+  ArrowDown: "down",
+  KeyS: "down",
+  ArrowLeft: "left",
+  KeyA: "left",
+  ArrowRight: "right",
+  KeyD: "right"
 };
 
 const ACTION_KEYS = ["Enter", "NumpadEnter", "Space"];
@@ -91,6 +95,8 @@ export function createInput({ root, isActive, onInteract }) {
       }
       return { x, y, facing: pressed[pressed.length - 1] || null };
     },
-    clear() { held.clear(); }
+    clear() {
+      held.clear();
+    }
   };
 }

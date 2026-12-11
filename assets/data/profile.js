@@ -10,9 +10,16 @@
 window.PROFILE = {
   name: "Sinan Tahirov",
 
+  photo: {
+    src: "assets/img/profile/profile.jpg",
+    alt: "Sinan Tahirov in a navy zip-neck sweater, leaning against a light wall",
+    size: 394
+  },
+
   tagline: "First-year CS student at ADA University who breaks things to learn how they work.",
 
-  intro: "I am from Azerbaijan and currently study Computer Science at ADA University, starting in Fall 2026. I am interested in Artificial Intelligence, Machine Learning, and Backend Engineering, and I have practical experience developing backend applications and AI-powered systems. My long-term academic goal is to pursue a Master's degree in AI/ML in the United States.",
+  intro:
+    "I am from Azerbaijan and currently study Computer Science at ADA University, starting in Fall 2026. I am interested in Artificial Intelligence, Machine Learning, and Backend Engineering, and I have practical experience developing backend applications and AI-powered systems. My long-term academic goal is to pursue a Master's degree in AI/ML in the United States.",
 
   status: [
     { label: "Currently studying", value: "BSCS at ADA" },
@@ -83,7 +90,21 @@ window.PROFILE = {
       { group: "Backend", items: ["FastAPI", "REST APIs", "SQLAlchemy", "Pydantic", "Alembic", "OAuth2/JWT", "Redis"] },
       { group: "Databases", items: ["PostgreSQL", "SQLite"] },
       { group: "Infrastructure", items: ["Docker", "Git", "GitHub"] },
-      { group: "AI/ML", items: ["scikit-learn", "XGBoost", "Supervised Learning", "RAG", "LLMs", "LangChain", "FAISS", "BM25", "Vector search", "Prompt engineering"] }
+      {
+        group: "AI/ML",
+        items: [
+          "scikit-learn",
+          "XGBoost",
+          "Supervised Learning",
+          "RAG",
+          "LLMs",
+          "LangChain",
+          "FAISS",
+          "BM25",
+          "Vector search",
+          "Prompt engineering"
+        ]
+      }
     ],
     other: [
       "Problem-solving and analytical thinking",

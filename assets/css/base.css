@@ -6,11 +6,11 @@
   --color-bg: #faf7f2;
   --color-surface: #fffdf9;
   --color-surface-alt: #f2eee6;
-  --color-ink: #2a2d2b;          /* body text, ~13:1 on bg */
-  --color-ink-soft: #565c57;     /* secondary text, ~6.4:1 on bg */
+  --color-ink: #2a2d2b; /* body text, ~13:1 on bg */
+  --color-ink-soft: #565c57; /* secondary text, ~6.4:1 on bg */
   --color-border: #e3ddd1;
   --color-border-strong: #cfc8b9;
-  --color-accent: #1f4d3a;       /* deep forest green, ~9:1 on bg */
+  --color-accent: #1f4d3a; /* deep forest green, ~9:1 on bg */
   --color-accent-hover: #163a2b;
   --color-accent-soft: #e4ede7;
   --color-on-accent: #faf7f2;
@@ -20,9 +20,9 @@
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
 
-  --text-xs: 0.8125rem;                            /* 13px, labels only */
-  --text-sm: 0.9375rem;                            /* 15px */
-  --text-base: 1.0625rem;                          /* 17px body */
+  --text-xs: 0.8125rem; /* 13px, labels only */
+  --text-sm: 0.9375rem; /* 15px */
+  --text-base: 1.0625rem; /* 17px body */
   --text-lg: 1.25rem;
   --text-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
   --text-2xl: clamp(2rem, 1.5rem + 2vw, 2.875rem);
@@ -129,10 +129,18 @@ h4 {
   text-wrap: balance;
 }
 
-h1 { font-size: var(--text-3xl); }
-h2 { font-size: var(--text-2xl); }
-h3 { font-size: var(--text-xl); }
-h4 { font-size: var(--text-lg); }
+h1 {
+  font-size: var(--text-3xl);
+}
+h2 {
+  font-size: var(--text-2xl);
+}
+h3 {
+  font-size: var(--text-xl);
+}
+h4 {
+  font-size: var(--text-lg);
+}
 
 p {
   max-width: 68ch;

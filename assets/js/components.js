@@ -3,20 +3,20 @@
 // when a page is opened straight from the file system.
 // Each page only needs: <header id="site-header"></header> and <footer id="site-footer"></footer>
 
-(function () {
+(() => {
   "use strict";
 
-  var SITE_NAME = "Sinan Tahirov";
-  var MONOGRAM = "ST";
+  const SITE_NAME = "Sinan Tahirov";
+  const MONOGRAM = "ST";
 
-  var NAV_LINKS = [
+  const NAV_LINKS = [
     { label: "Home", href: "index.html", key: "index" },
     { label: "About", href: "about.html", key: "about" },
     { label: "Projects", href: "projects.html", key: "projects" },
     { label: "Play", href: "play.html", key: "play" }
   ];
 
-  var SOCIAL_LINKS = [
+  const SOCIAL_LINKS = [
     {
       label: "Website source code on GitHub",
       href: "https://github.com/caspianfypex/caspianfypex.github.io",
@@ -40,113 +40,109 @@
     }
   ];
 
-  // Works for "/about.html", "/about", "/" and "/index.html"
-  function getCurrentKey() {
-    var file = window.location.pathname.split("/").pop() || "index";
+  // Works for "/about.html", "/about", "/" and "/index.html".
+  // A page can override this with <body data-page="...">, as 404.html does.
+  const getCurrentKey = () => {
+    if (document.body.dataset.page) return document.body.dataset.page;
+    const file = window.location.pathname.split("/").pop() || "index";
     return file.replace(/\.html?$/i, "") || "index";
-  }
+  };
 
-  function renderSkipLink() {
-    if (document.querySelector(".skip-link")) return;
-    var link = document.createElement("a");
+  const renderSkipLink = () => {
+    const link = document.createElement("a");
     link.className = "skip-link";
-    link.href = "#main-content";
+    // Include the path: 404.html has a <base> tag, and a bare "#..." would jump to the home page
+    link.href = `${window.location.pathname}${window.location.search}#main-content`;
     link.textContent = "Skip to content";
-    document.body.insertBefore(link, document.body.firstChild);
-  }
+    document.body.prepend(link);
+  };
 
-  function renderHeader() {
-    var header = document.getElementById("site-header");
-    if (!header) return;
+  const initNavToggle = (header) => {
+    const toggle = header.querySelector(".nav__toggle");
+    const menu = header.querySelector(".nav__list");
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
 
-    var currentKey = getCurrentKey();
-    var items = NAV_LINKS.map(function (item) {
-      var current = item.key === currentKey ? ' aria-current="page"' : "";
-      return '<li><a class="nav__link" href="' + item.href + '"' + current + ">" + item.label + "</a></li>";
-    }).join("");
-
-    header.classList.add("site-header");
-    header.innerHTML =
-      '<nav class="nav container" aria-label="Main">' +
-      '<a class="nav__brand" href="index.html" aria-label="' + SITE_NAME + ' - home">' +
-      '<span class="nav__mark" aria-hidden="true">' + MONOGRAM + "</span>" +
-      "<span>" + SITE_NAME + "</span></a>" +
-      '<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Menu">' +
-      '<span class="nav__bars" aria-hidden="true"></span></button>' +
-      '<ul class="nav__list" id="primary-menu">' + items + "</ul>" +
-      "</nav>";
-
-    initNavToggle(header);
-  }
-
-  function initNavToggle(header) {
-    var toggle = header.querySelector(".nav__toggle");
-    var menu = header.querySelector(".nav__list");
-    var desktop = window.matchMedia("(min-width: 48rem)");
-
-    function setOpen(open) {
+    const setOpen = (open) => {
       toggle.setAttribute("aria-expanded", String(open));
       menu.classList.toggle("is-open", open);
-    }
+    };
 
-    toggle.addEventListener("click", function () {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
-    });
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
 
     // Escape closes the menu and returns focus to the button
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) {
         setOpen(false);
         toggle.focus();
       }
     });
 
-    // Close after choosing a link or clicking elsewhere
-    menu.addEventListener("click", function (event) {
+    // Close after choosing a link, clicking elsewhere or tabbing out of the header
+    menu.addEventListener("click", (event) => {
       if (event.target.closest("a")) setOpen(false);
     });
-    document.addEventListener("click", function (event) {
+    document.addEventListener("click", (event) => {
       if (!header.contains(event.target)) setOpen(false);
+    });
+    header.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
     });
 
     // Reset when the layout switches to the desktop navigation
-    function onBreakpoint() {
+    desktop.addEventListener("change", () => {
       if (desktop.matches) setOpen(false);
-    }
-    if (desktop.addEventListener) desktop.addEventListener("change", onBreakpoint);
-    else desktop.addListener(onBreakpoint);
-  }
+    });
+  };
 
-  function renderFooter() {
-    var footer = document.getElementById("site-footer");
-    if (!footer) return;
+  const renderHeader = () => {
+    const header = document.getElementById("site-header");
+    if (!header) return;
 
-    var year = new Date().getFullYear();
-    var social = SOCIAL_LINKS.map(function (item) {
-      return (
-        "<li>" +
-        '<a href="' + item.href + '" target="_blank" rel="noopener" aria-label="' + item.label + ' (opens in a new tab)" title="' + item.label + '">' +
-        item.icon + "</a></li>"
-      );
+    const currentKey = getCurrentKey();
+    const items = NAV_LINKS.map((item) => {
+      const current = item.key === currentKey ? ' aria-current="page"' : "";
+      return `<li><a class="nav__link" href="${item.href}"${current}>${item.label}</a></li>`;
     }).join("");
 
+    header.classList.add("site-header");
+    header.innerHTML = `
+      <nav class="nav container" aria-label="Main">
+        <a class="nav__brand" href="index.html">
+          <span class="nav__mark" aria-hidden="true">${MONOGRAM}</span>
+          <span>${SITE_NAME}</span>
+        </a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Menu">
+          <span class="nav__bars" aria-hidden="true"></span>
+        </button>
+        <ul class="nav__list" id="primary-menu">${items}</ul>
+      </nav>`;
+
+    initNavToggle(header);
+  };
+
+  const renderFooter = () => {
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+
+    const social = SOCIAL_LINKS.map(
+      (item) => `
+        <li>
+          <a href="${item.href}" target="_blank" rel="noopener"
+             aria-label="${item.label} (opens in a new tab)" title="${item.label}">${item.icon}</a>
+        </li>`
+    ).join("");
+
     footer.classList.add("site-footer");
-    footer.innerHTML =
-      '<div class="footer container">' +
-      '<p class="footer__copy">&copy; ' + year + " <strong>" + SITE_NAME + "</strong>. All rights reserved.</p>" +
-      '<ul class="footer__social" aria-label="Social links">' + social + "</ul>" +
-      "</div>";
-  }
+    footer.innerHTML = `
+      <div class="footer container">
+        <p class="footer__copy">&copy; ${new Date().getFullYear()} <strong>${SITE_NAME}</strong>. All rights reserved.</p>
+        <ul class="footer__social" aria-label="Social links">${social}</ul>
+      </div>`;
+  };
 
-  function init() {
-    renderSkipLink();
-    renderHeader();
-    renderFooter();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  // Loaded with "defer", so the page has been parsed by the time this runs
+  renderSkipLink();
+  renderHeader();
+  renderFooter();
 })();

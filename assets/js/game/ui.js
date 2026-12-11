@@ -131,13 +131,17 @@ export function createUI(handlers) {
     },
 
     toast,
-    clearToasts() { toasts.replaceChildren(); },
+    clearToasts() {
+      toasts.replaceChildren();
+    },
 
     showJoke(text) {
       byId("bubble-text").textContent = text;
       bubble.classList.add("is-visible");
     },
-    hideJoke() { bubble.classList.remove("is-visible"); },
+    hideJoke() {
+      bubble.classList.remove("is-visible");
+    },
 
     openEnd({ name, tagline, links, points, achievements }) {
       byId("end-name").textContent = name;

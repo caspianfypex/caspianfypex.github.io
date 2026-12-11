@@ -1,9 +1,9 @@
 // world.js - tile map, building positions, collision and the town's pixel art
 // Nothing here touches the DOM until a draw function is called.
 
-export const TILE = 16;
-export const MAP_W = 40;
-export const MAP_H = 30;
+const TILE = 16;
+const MAP_W = 40;
+const MAP_H = 30;
 export const WORLD_W = MAP_W * TILE;
 export const WORLD_H = MAP_H * TILE;
 export const VIEW_W = 320;
@@ -12,7 +12,7 @@ export const VIEW_H = 200;
 export const SPAWN = { x: 20 * TILE, y: 12.5 * TILE };
 
 // Positions and sizes are in tiles. `id` matches a section in sections.js
-export const BUILDINGS = [
+const BUILDINGS = [
   { id: "about", x: 3, y: 4, w: 6, h: 5, wall: "#f3e6cc", roof: "#a8533c" },
   { id: "education", x: 15, y: 3, w: 10, h: 6, wall: "#f2eee6", roof: "#1f4d3a" },
   { id: "skills", x: 30, y: 4, w: 7, h: 5, wall: "#e9dcc3", roof: "#6d4a6a" },
@@ -25,6 +25,7 @@ export const BUILDINGS = [
 ];
 
 // [x, y, width, height] in tiles
+// prettier-ignore
 const PATHS = [
   [5, 9, 30, 2],   // top street
   [6, 18, 29, 2],  // middle street
@@ -36,6 +37,7 @@ const PATHS = [
   [19, 21, 2, 3]   // park walk
 ];
 
+// prettier-ignore
 const TREES = [
   [2, 2], [3, 11], [26, 3], [28, 6], [38, 3], [37, 11], [2, 11], [2, 20],
   [11, 13], [11, 15], [28, 13], [28, 15], [37, 15], [2, 15], [37, 19], [37, 24],
@@ -48,7 +50,7 @@ const POND = { x: 17, y: 23, w: 2, h: 2 };
 const BENCH = { x: 22, y: 23, w: 2, h: 1 };
 
 // The big oak hides the golden robot. Its trunk is solid, its crown is not.
-export const OAK = {
+const OAK = {
   trunk: { x: 11, y: 5, w: 2, h: 1 },
   canopy: { left: 156, top: 24, width: 72, height: 60 },
   baseY: 6 * TILE
@@ -86,7 +88,7 @@ BUILDINGS.forEach((b) => {
 TREES.forEach(([x, y]) => block(x, y));
 [OAK.trunk, FOUNTAIN, POND, BENCH].forEach((r) => block(r.x, r.y, r.w, r.h));
 
-export function isSolidTile(tx, ty) {
+function isSolidTile(tx, ty) {
   if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return true;
   return solid[ty * MAP_W + tx] === 1;
 }
@@ -104,7 +106,7 @@ export function collides(left, top, width, height) {
 }
 
 // ---------- Doors ----------
-export function doorOf(building) {
+function doorOf(building) {
   const x = (building.x + building.w / 2) * TILE;
   // The park is entered from the top, buildings from the bottom
   const y = (building.park ? building.y : building.y + building.h) * TILE;
@@ -215,11 +217,13 @@ function drawBuilding(ctx, colors, b) {
 // Something recognisable on each roof
 function drawDetails(ctx, colors, b, { x, y, w, h, door }) {
   const cx = door.x;
-  if (b.id === "about") { // chimney
+  if (b.id === "about") {
+    // chimney
     rect(ctx, colors.ink, x + w - 24, y - 8, 12, 18);
     rect(ctx, "#8c4533", x + w - 23, y - 7, 10, 16);
     rect(ctx, colors.surfaceAlt, x + w - 25, y - 9, 14, 3);
-  } else if (b.id === "education") { // clock gable, flag and columns
+  } else if (b.id === "education") {
+    // clock gable, flag and columns
     rect(ctx, colors.ink, cx - 15, y + 5, 30, 28);
     rect(ctx, colors.surface, cx - 14, y + 6, 28, 26);
     rect(ctx, colors.accent, cx - 8, y + 11, 16, 16);
@@ -233,7 +237,8 @@ function drawDetails(ctx, colors, b, { x, y, w, h, door }) {
       rect(ctx, colors.border, px, y + 40, 5, h - 41);
       rect(ctx, colors.surface, px + 1, y + 40, 2, h - 41);
     }
-  } else if (b.id === "skills") { // open book
+  } else if (b.id === "skills") {
+    // open book
     rect(ctx, colors.ink, cx - 16, y + 9, 32, 17);
     rect(ctx, colors.surface, cx - 15, y + 10, 14, 15);
     rect(ctx, colors.surface, cx + 1, y + 10, 14, 15);
@@ -241,28 +246,32 @@ function drawDetails(ctx, colors, b, { x, y, w, h, door }) {
       rect(ctx, "#8a7f6d", cx - 12, y + line, 8, 1);
       rect(ctx, "#8a7f6d", cx + 4, y + line, 8, 1);
     }
-  } else if (b.id === "experience") { // gear and smoke pipe
+  } else if (b.id === "experience") {
+    // gear and smoke pipe
     rect(ctx, "#2f3b44", x + 12, y - 8, 8, 14);
     rect(ctx, "#c9c9c4", x + 13, y - 14, 5, 4);
     rect(ctx, "#e5b84b", cx - 8, y + 9, 16, 16);
     rect(ctx, "#e5b84b", cx - 11, y + 14, 22, 6);
     rect(ctx, "#e5b84b", cx - 3, y + 6, 6, 22);
     rect(ctx, b.roof, cx - 3, y + 14, 6, 6);
-  } else if (b.id === "projects") { // flask and antenna
+  } else if (b.id === "projects") {
+    // flask and antenna
     rect(ctx, colors.surface, cx - 3, y + 7, 6, 8);
     rect(ctx, colors.surface, cx - 6, y + 15, 12, 4);
     rect(ctx, colors.surface, cx - 10, y + 19, 20, 8);
     rect(ctx, "#8fd06f", cx - 8, y + 21, 16, 5);
     rect(ctx, colors.ink, x + w - 14, y - 12, 1, 14);
     rect(ctx, "#b8403a", x + w - 15, y - 14, 3, 3);
-  } else if (b.id === "languages") { // two speech bubbles
+  } else if (b.id === "languages") {
+    // two speech bubbles
     rect(ctx, colors.surface, cx - 20, y + 7, 22, 13);
     rect(ctx, colors.surface, cx - 15, y + 20, 5, 3);
     rect(ctx, colors.accent, cx, y + 14, 22, 13);
     rect(ctx, colors.accent, cx + 12, y + 27, 5, 3);
     for (const dx of [-15, -10, -5]) rect(ctx, colors.ink, cx + dx, y + 13, 2, 2);
     for (const dx of [5, 10, 15]) rect(ctx, colors.surface, cx + dx, y + 20, 2, 2);
-  } else if (b.id === "contact") { // envelope, and a mailbox by the door
+  } else if (b.id === "contact") {
+    // envelope, and a mailbox by the door
     rect(ctx, colors.ink, cx - 15, y + 8, 30, 19);
     rect(ctx, colors.surface, cx - 14, y + 9, 28, 17);
     for (let i = 0; i < 13; i += 2) {
@@ -295,8 +304,20 @@ function drawPark(ctx, colors, park) {
   rect(ctx, "#8a603f", bx + 1, by + 8, 30, 4);
 
   const petals = ["#d9577a", "#e5b84b", colors.surface, "#8d6bc2"];
-  [[17, 22], [18, 25], [21, 22], [23, 25], [22, 25], [17, 25], [23, 22], [21, 24]].forEach(([fx, fy], i) => {
-    for (const [dx, dy] of [[3, 4], [10, 9]]) {
+  [
+    [17, 22],
+    [18, 25],
+    [21, 22],
+    [23, 25],
+    [22, 25],
+    [17, 25],
+    [23, 22],
+    [21, 24]
+  ].forEach(([fx, fy], i) => {
+    for (const [dx, dy] of [
+      [3, 4],
+      [10, 9]
+    ]) {
       rect(ctx, "#4f8a47", fx * TILE + dx + 1, fy * TILE + dy + 2, 1, 4);
       rect(ctx, petals[i % petals.length], fx * TILE + dx, fy * TILE + dy, 3, 3);
     }
@@ -399,7 +420,8 @@ export function createProps(colors) {
 
 /** Building signs, drawn at screen resolution so the text stays sharp and readable */
 export function drawSigns(ctx, { camX, camY, scale, dpr, colors, titles }) {
-  const size = Math.round(Math.max(7 * scale, 11 * dpr));
+  // 7 map pixels tall, but never smaller than 12 CSS pixels on small screens
+  const size = Math.round(Math.max(7 * scale, 12 * dpr));
   ctx.font = `600 ${size}px ${colors.font}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";

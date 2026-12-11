@@ -6,12 +6,27 @@ const KEY = "sinans-town:v1";
 export const XP_PER_SECTION = 100;
 export const TOTAL = SECTIONS.length;
 
-export const ACHIEVEMENTS = [
-  { id: "first-steps", title: "First steps", text: "opened your first building", earned: (s) => s.discovered.length >= 1 },
+const ACHIEVEMENTS = [
+  {
+    id: "first-steps",
+    title: "First steps",
+    text: "opened your first building",
+    earned: (s) => s.discovered.length >= 1
+  },
   { id: "scholar", title: "Scholar", text: "visited Education", earned: (s) => s.discovered.includes("education") },
   { id: "bookworm", title: "Bookworm", text: "visited Skills", earned: (s) => s.discovered.includes("skills") },
-  { id: "apprentice", title: "Apprentice", text: "visited Experience", earned: (s) => s.discovered.includes("experience") },
-  { id: "lab-partner", title: "Lab partner", text: "visited Projects", earned: (s) => s.discovered.includes("projects") },
+  {
+    id: "apprentice",
+    title: "Apprentice",
+    text: "visited Experience",
+    earned: (s) => s.discovered.includes("experience")
+  },
+  {
+    id: "lab-partner",
+    title: "Lab partner",
+    text: "visited Projects",
+    earned: (s) => s.discovered.includes("projects")
+  },
   { id: "halfway", title: "Halfway there", text: "4 sections found", earned: (s) => s.discovered.length >= 4 },
   { id: "explorer", title: "Explorer", text: "all sections found", earned: (s) => s.discovered.length >= TOTAL },
   { id: "golden-friend", title: "Golden friend", text: "found the hidden robot", earned: (s) => s.robotFound }
@@ -52,10 +67,18 @@ export function createProgress() {
   }
 
   return {
-    get state() { return state; },
-    get count() { return state.discovered.length; },
-    get xp() { return state.discovered.length * XP_PER_SECTION; },
-    get complete() { return state.discovered.length >= TOTAL; },
+    get state() {
+      return state;
+    },
+    get count() {
+      return state.discovered.length;
+    },
+    get xp() {
+      return state.discovered.length * XP_PER_SECTION;
+    },
+    get complete() {
+      return state.discovered.length >= TOTAL;
+    },
     has: (id) => state.discovered.includes(id),
     unlocked: () => ACHIEVEMENTS.filter((a) => state.achievements.includes(a.id)),
     discover(id) {

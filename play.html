@@ -1,130 +1,211 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Play | Sinan Tahirov Portfolio</title>
-  <meta name="description" content="Sinan's Town: an interactive, gamified resume. Walk around a pixel town to explore Sinan Tahirov's education, experience, projects and skills.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/play.css">
-  <script src="assets/js/components.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
-  <script type="module" src="assets/js/game/main.js"></script>
-</head>
-<body>
-  <header id="site-header"></header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Play | Sinan Tahirov Portfolio</title>
+    <meta
+      name="description"
+      content="Sinan's Town: an interactive, gamified resume. Walk around a pixel town to explore Sinan Tahirov's education, experience, projects and skills."
+    />
+    <link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png" />
 
-  <main id="main-content" tabindex="-1">
-    <div class="container play">
-      <div class="play__head">
-        <h1>Play my resume</h1>
-        <button class="btn btn--secondary" type="button" id="skip-button" hidden>Skip game: view plain resume</button>
-      </div>
+    <!-- Link previews. Social sites need full addresses here, not relative paths -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sinan Tahirov Portfolio" />
+    <meta property="og:title" content="Play | Sinan Tahirov Portfolio" />
+    <meta
+      property="og:description"
+      content="Sinan's Town: an interactive, gamified resume. Walk around a pixel town to explore Sinan Tahirov's education, experience, projects and skills."
+    />
+    <meta property="og:url" content="https://caspianfypex.github.io/play.html" />
+    <meta property="og:image" content="https://caspianfypex.github.io/assets/img/og-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sinan Tahirov: photo and one-line introduction" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-      <!-- Removed by the game once it has loaded (ES modules do not run from file://) -->
-      <p class="play__note" id="boot-note">Loading the game… If this message stays, open the site through a local server such as Live Server. You can also read the <a href="about.html">About</a> and <a href="projects.html">Projects</a> pages.</p>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/play.css" />
+    <script src="assets/js/components.js" defer></script>
+    <script type="module" src="assets/js/game/main.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
 
-      <div class="game" id="game" hidden>
-        <div class="hud">
-          <div class="hud__progress">
-            <p id="hud-count">Sections discovered: 0/8</p>
-            <div class="xp" id="xp" role="progressbar" aria-label="Experience points" aria-valuemin="0" aria-valuemax="800" aria-valuenow="0"><span class="xp__fill" id="xp-fill"></span></div>
-            <p class="hud__xp" id="xp-text">0 XP</p>
+    <main id="main-content" tabindex="-1">
+      <div class="container play">
+        <div class="play__head">
+          <h1>Play my resume</h1>
+          <button class="btn btn--secondary" type="button" id="skip-button" hidden>Skip game: view plain resume</button>
+        </div>
+
+        <!-- Removed by the game once it has loaded (ES modules do not run from file://) -->
+        <p class="play__note" id="boot-note">
+          Loading the game… If this message stays, open the site through a local server such as Live Server. You can
+          also read the <a href="about.html">About</a> and <a href="projects.html">Projects</a> pages.
+        </p>
+
+        <div class="game" id="game" hidden>
+          <div class="hud">
+            <div class="hud__progress">
+              <p id="hud-count">Sections discovered: 0/8</p>
+              <div
+                class="xp"
+                id="xp"
+                role="progressbar"
+                aria-label="Experience points"
+                aria-valuemin="0"
+                aria-valuemax="800"
+                aria-valuenow="0"
+              >
+                <span class="xp__fill" id="xp-fill"></span>
+              </div>
+              <p class="hud__xp" id="xp-text">0 XP</p>
+            </div>
+            <div class="hud__actions">
+              <button class="hud__button" type="button" id="summary-button" hidden>View summary</button>
+              <button class="hud__button" type="button" id="sound-button">Sound: off</button>
+              <button class="hud__button" type="button" id="reset-button">Reset progress</button>
+            </div>
           </div>
-          <div class="hud__actions">
-            <button class="hud__button" type="button" id="summary-button" hidden>View summary</button>
-            <button class="hud__button" type="button" id="sound-button">Sound: off</button>
-            <button class="hud__button" type="button" id="reset-button">Reset progress</button>
+
+          <div class="arena">
+            <div class="game__stage" id="stage">
+              <canvas
+                class="game__canvas"
+                id="town"
+                tabindex="0"
+                aria-label="Sinan's Town game map. Move with the arrow keys or W A S D. Press Enter or Space near a building to open it."
+              ></canvas>
+
+              <div class="prompt" id="prompt" role="status">
+                <button class="prompt__button" type="button" id="prompt-button">
+                  <span class="for-keys"><kbd>Enter</kbd> to open</span><span class="for-touch">Tap to open</span>
+                  <strong id="prompt-place"></strong>
+                </button>
+              </div>
+
+              <div class="bubble" id="bubble" role="status">
+                <p><strong>Golden robot:</strong> <span id="bubble-text"></span></p>
+              </div>
+
+              <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+              <div class="start" id="start-screen">
+                <h2 class="start__title">Sinan Tahirov: Sinan's Town</h2>
+                <p class="start__controls for-touch">
+                  Walk with the arrow pad. Tap <strong>Open</strong> next to a building.
+                </p>
+                <dl class="start__controls for-keys">
+                  <div>
+                    <dt>
+                      <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> or <kbd>W</kbd><kbd>A</kbd
+                      ><kbd>S</kbd><kbd>D</kbd>
+                    </dt>
+                    <dd>Walk</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>Enter</kbd> or <kbd>Space</kbd></dt>
+                    <dd>Open a building</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>Esc</kbd></dt>
+                    <dd>Close a panel</dd>
+                  </div>
+                </dl>
+                <button class="btn btn--primary" type="button" id="start-button">Start exploring</button>
+              </div>
+            </div>
+
+            <!-- On-screen controls for touch screens -->
+            <div class="touch" id="touch">
+              <div class="dpad" id="dpad" role="group" aria-label="Walk">
+                <button class="dpad__button dpad__button--up" type="button" data-direction="up" aria-label="Walk up">
+                  &#9650;
+                </button>
+                <button
+                  class="dpad__button dpad__button--left"
+                  type="button"
+                  data-direction="left"
+                  aria-label="Walk left"
+                >
+                  &#9664;
+                </button>
+                <button
+                  class="dpad__button dpad__button--right"
+                  type="button"
+                  data-direction="right"
+                  aria-label="Walk right"
+                >
+                  &#9654;
+                </button>
+                <button
+                  class="dpad__button dpad__button--down"
+                  type="button"
+                  data-direction="down"
+                  aria-label="Walk down"
+                >
+                  &#9660;
+                </button>
+              </div>
+              <button class="touch__action" type="button" id="action-button">Open</button>
+            </div>
           </div>
         </div>
 
-        <div class="arena">
-        <div class="game__stage" id="stage">
-          <canvas class="game__canvas" id="town" tabindex="0" aria-label="Sinan's Town game map. Move with the arrow keys or W A S D. Press Enter or Space near a building to open it."></canvas>
+        <!-- The same sections as the game, as normal HTML (filled from profile.js) -->
+        <div class="plain" id="plain-resume" tabindex="-1" aria-label="Plain resume" role="region" hidden></div>
+      </div>
+    </main>
 
-          <div class="prompt" id="prompt" role="status">
-            <button class="prompt__button" type="button" id="prompt-button">
-              <span class="for-keys"><kbd>Enter</kbd> to open</span><span class="for-touch">Tap to open</span> <strong id="prompt-place"></strong>
-            </button>
-          </div>
-
-          <div class="bubble" id="bubble" role="status">
-            <p><strong>Golden robot:</strong> <span id="bubble-text"></span></p>
-          </div>
-
-          <div class="start" id="start-screen">
-            <h2 class="start__title">Sinan Tahirov: Sinan's Town</h2>
-            <p class="start__controls for-touch">Walk with the arrow pad. Tap <strong>Open</strong> next to a building.</p>
-            <dl class="start__controls for-keys">
-              <div><dt><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk</dd></div>
-              <div><dt><kbd>Enter</kbd> or <kbd>Space</kbd></dt><dd>Open a building</dd></div>
-              <div><dt><kbd>Esc</kbd></dt><dd>Close a panel</dd></div>
-            </dl>
-            <button class="btn btn--primary" type="button" id="start-button">Start exploring</button>
-          </div>
+    <dialog class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <div class="panel__head">
+        <div>
+          <p class="panel__kicker" id="panel-building"></p>
+          <h2 class="panel__title" id="panel-title"></h2>
         </div>
+        <button class="panel__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
+      </div>
+      <div class="panel__body" id="panel-body"></div>
+    </dialog>
 
-        <!-- On-screen controls for touch screens -->
-        <div class="touch" id="touch">
-          <div class="dpad" id="dpad" role="group" aria-label="Walk">
-            <button class="dpad__button dpad__button--up" type="button" data-direction="up" aria-label="Walk up">&#9650;</button>
-            <button class="dpad__button dpad__button--left" type="button" data-direction="left" aria-label="Walk left">&#9664;</button>
-            <button class="dpad__button dpad__button--right" type="button" data-direction="right" aria-label="Walk right">&#9654;</button>
-            <button class="dpad__button dpad__button--down" type="button" data-direction="down" aria-label="Walk down">&#9660;</button>
-          </div>
-          <button class="touch__action" type="button" id="action-button">Open</button>
+    <dialog class="panel" id="end-screen" role="dialog" aria-modal="true" aria-labelledby="end-title">
+      <div class="panel__head">
+        <div>
+          <p class="panel__kicker">Sinan's Town</p>
+          <h2 class="panel__title" id="end-title">Town explored!</h2>
         </div>
+        <button class="panel__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
+      </div>
+      <div class="panel__body">
+        <div class="card summary">
+          <h3 class="card__title" id="end-name"></h3>
+          <p id="end-tagline"></p>
+          <p class="entries__year" id="end-stats"></p>
+          <ul class="tags" id="end-sections" role="list" aria-label="Sections discovered"></ul>
+          <h4>Achievements</h4>
+          <ul class="summary__achievements" id="end-achievements"></ul>
+        </div>
+        <div class="summary__actions">
+          <a class="btn btn--primary" id="end-github" target="_blank" rel="noopener"
+            >GitHub<span class="visually-hidden"> (opens in a new tab)</span></a
+          >
+          <a class="btn btn--secondary" href="projects.html">Projects</a>
+          <button class="btn btn--secondary" type="button" data-close>Keep exploring</button>
         </div>
       </div>
+    </dialog>
 
-      <!-- The same sections as the game, as normal HTML (filled from profile.js) -->
-      <div class="plain" id="plain-resume" tabindex="-1" aria-label="Plain resume" role="region" hidden></div>
-    </div>
-  </main>
-
-  <dialog class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
-    <div class="panel__head">
-      <div>
-        <p class="panel__kicker" id="panel-building"></p>
-        <h2 class="panel__title" id="panel-title"></h2>
-      </div>
-      <button class="panel__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
-    </div>
-    <div class="panel__body" id="panel-body"></div>
-  </dialog>
-
-  <dialog class="panel" id="end-screen" role="dialog" aria-modal="true" aria-labelledby="end-title">
-    <div class="panel__head">
-      <div>
-        <p class="panel__kicker">Sinan's Town</p>
-        <h2 class="panel__title" id="end-title">Town explored!</h2>
-      </div>
-      <button class="panel__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
-    </div>
-    <div class="panel__body">
-      <div class="card summary">
-        <h3 class="card__title" id="end-name"></h3>
-        <p id="end-tagline"></p>
-        <p class="entries__year" id="end-stats"></p>
-        <ul class="tags" id="end-sections" role="list" aria-label="Sections discovered"></ul>
-        <h4>Achievements</h4>
-        <ul class="summary__achievements" id="end-achievements"></ul>
-      </div>
-      <div class="summary__actions">
-        <a class="btn btn--primary" id="end-github" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a class="btn btn--secondary" href="projects.html">Projects</a>
-        <button class="btn btn--secondary" type="button" data-close>Keep exploring</button>
-      </div>
-    </div>
-  </dialog>
-
-  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
-
-  <footer id="site-footer"></footer>
-</body>
+    <footer id="site-footer"></footer>
+  </body>
 </html>

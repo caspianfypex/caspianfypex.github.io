@@ -13,26 +13,30 @@ main {
 }
 
 /* 12-column grid for asymmetrical compositions, e.g.
-   <div class="grid"><div class="col-7">..</div><div class="col-5">..</div></div> */
+   <div class="grid"><div class="col-4">..</div><div class="col-8">..</div></div>
+   One column on small screens: eleven column gaps alone would be wider than a phone. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5) var(--space-6);
 }
 
-.grid > * {
-  grid-column: 1 / -1;
-}
-
 @media (min-width: 48rem) {
-  .col-3 { grid-column: span 3; }
-  .col-4 { grid-column: span 4; }
-  .col-5 { grid-column: span 5; }
-  .col-6 { grid-column: span 6; }
-  .col-7 { grid-column: span 7; }
-  .col-8 { grid-column: span 8; }
-  .col-9 { grid-column: span 9; }
-  .offset-1 { grid-column-start: 2; }
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .grid > * {
+    grid-column: 1 / -1;
+  }
+
+  .grid > .col-4 {
+    grid-column: span 4;
+  }
+
+  .grid > .col-8 {
+    grid-column: span 8;
+  }
 }
 
 /* Skip link */
@@ -137,7 +141,9 @@ main {
   height: 2px;
   background: var(--color-ink);
   border-radius: 2px;
-  transition: transform var(--duration) var(--ease), background-color var(--duration) var(--ease);
+  transition:
+    transform var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
 }
 
 .nav__bars {
@@ -151,8 +157,12 @@ main {
   left: 0;
 }
 
-.nav__bars::before { top: -6px; }
-.nav__bars::after { top: 6px; }
+.nav__bars::before {
+  top: -6px;
+}
+.nav__bars::after {
+  top: 6px;
+}
 
 .nav__toggle[aria-expanded="true"] .nav__bars {
   background: transparent;
@@ -185,9 +195,10 @@ main {
   visibility: hidden;
   opacity: 0;
   transform: translateY(-0.5rem);
-  transition: opacity var(--duration) var(--ease),
-              transform var(--duration) var(--ease),
-              visibility 0s linear var(--duration);
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    visibility 0s linear var(--duration);
 }
 
 .nav__list.is-open {
@@ -305,9 +316,10 @@ main {
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--duration) var(--ease),
-              background-color var(--duration) var(--ease),
-              color var(--duration) var(--ease);
+  transition:
+    transform var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
 }
 
 .footer__social a:hover {

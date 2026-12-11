@@ -36,46 +36,34 @@
   margin-top: var(--space-2);
 }
 
-/* Photo: fixed aspect ratio reserves space, so no layout shift when the image loads */
+/* Round photo. width/height on the <img> plus the 1:1 frame reserve its space,
+   so nothing shifts while it loads */
 .hero__photo {
   position: relative;
   width: min(100%, 15rem);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   margin: 0;
   order: -1; /* photo first when stacked on mobile */
 }
 
-/* Soft offset block behind the photo */
+/* Soft offset disc behind the photo */
 .hero__photo::before {
   content: "";
   position: absolute;
   inset: 0;
   transform: translate(0.875rem, 0.875rem);
   background: var(--color-accent-soft);
-  border-radius: var(--radius-lg);
+  border-radius: 50%;
 }
 
-.hero__photo img,
-.hero__placeholder {
+.hero__photo img {
   position: relative;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-lg);
+  border-radius: 50%;
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-md);
-}
-
-/* Shown until a real photo is added */
-.hero__placeholder {
-  display: grid;
-  place-items: center;
-  background: var(--color-surface-alt);
-  color: var(--color-accent);
-  font-family: var(--font-heading);
-  font-size: 4.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
 @media (min-width: 48rem) {
@@ -89,7 +77,7 @@
   .hero__photo {
     order: 0;
     width: 100%;
-    max-width: 22rem;
+    max-width: 21rem;
     justify-self: end;
     /* slight vertical offset for an asymmetrical composition */
     margin-top: var(--space-6);

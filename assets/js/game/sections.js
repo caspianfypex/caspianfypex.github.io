@@ -2,8 +2,8 @@
 // All resume text comes from assets/data/profile.js and assets/data/projects.js.
 // The same render functions fill the game's panels and the plain resume.
 
-import "../../data/profile.js";   // sets window.PROFILE
-import "../../data/projects.js";  // sets window.projects
+import "../../data/profile.js"; // sets window.PROFILE
+import "../../data/projects.js"; // sets window.projects
 
 const profile = () => window.PROFILE;
 
@@ -55,7 +55,10 @@ function renderAbout() {
     group.append(el("dt", "", label), el("dd", "", value));
     status.appendChild(group);
   });
-  return [el("p", "lead", profile().tagline), el("p", "", profile().intro), status];
+  const { src, alt, size } = profile().photo;
+  const photo = el("img", "portrait");
+  Object.assign(photo, { alt, width: size, height: size, loading: "lazy", src });
+  return [photo, el("p", "lead", profile().tagline), el("p", "", profile().intro), status];
 }
 
 function renderEducation() {
@@ -99,10 +102,7 @@ function renderProjects() {
 }
 
 function renderSkills() {
-  const groups = [
-    ...profile().skills.technical,
-    { group: "Other", items: profile().skills.other }
-  ];
+  const groups = [...profile().skills.technical, { group: "Other", items: profile().skills.other }];
   return groups.map(({ group, items }) => {
     const wrap = el("div", "skill-group");
     wrap.append(el("h3", "", group), tags(items));

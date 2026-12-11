@@ -9,9 +9,6 @@
 
 @media (min-width: 48rem) {
   .projects-head {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
     padding-block: var(--space-8) var(--space-6);
     border-bottom: 1px solid var(--color-border);
     margin-bottom: var(--space-6);
@@ -19,6 +16,15 @@
 
   .projects-head h1 {
     font-size: var(--text-2xl);
+  }
+}
+
+/* Beside the heading only when the filters fit on one row */
+@media (min-width: 64rem) {
+  .projects-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
   }
 }
 
@@ -38,9 +44,10 @@
   font-weight: 500;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-full);
-  transition: background-color var(--duration) var(--ease),
-              border-color var(--duration) var(--ease),
-              color var(--duration) var(--ease);
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
 }
 
 .filter:hover {
@@ -85,9 +92,10 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--duration) var(--ease),
-              box-shadow var(--duration) var(--ease),
-              border-color var(--duration) var(--ease);
+  transition:
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
 }
 
 .project-card[hidden] {
@@ -162,18 +170,6 @@
 .project-meta span + span::before {
   content: "·";
   margin-right: var(--space-3);
-}
-
-/* Missing content marker */
-.is-todo {
-  background: #fbefc9;
-  color: #5c4400;
-  border-radius: var(--radius-sm);
-}
-
-p.is-todo {
-  width: fit-content;
-  padding: 0 var(--space-2);
 }
 
 /* ---------- Image frame + fallback ---------- */
