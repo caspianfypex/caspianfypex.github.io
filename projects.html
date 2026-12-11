@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projects | Sinan Tahirov Portfolio</title>
-    <meta name="description" content="Projects by Sinan Tahirov, including logic gates, Hour of Code and robotics." />
+    <meta name="description" content="Projects by Sinan Tahirov, including logic gates, Hour of AI and robotics." />
     <link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png" />
 
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Projects | Sinan Tahirov Portfolio" />
     <meta
       property="og:description"
-      content="Projects by Sinan Tahirov, including logic gates, Hour of Code and robotics."
+      content="Projects by Sinan Tahirov, including logic gates, Hour of AI and robotics."
     />
     <meta property="og:url" content="https://caspianfypex.github.io/projects.html" />
     <meta property="og:image" content="https://caspianfypex.github.io/assets/img/og-preview.jpg" />
@@ -33,14 +33,30 @@
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
     <link rel="stylesheet" href="assets/css/projects.css" />
+    <script src="assets/data/profile.js" defer></script>
+    <script src="assets/js/dom.js" defer></script>
     <script src="assets/js/components.js" defer></script>
     <script src="assets/data/projects.js" defer></script>
     <script src="assets/js/projects.js" defer></script>
+    <noscript
+      ><style>
+        .is-loading > * {
+          visibility: visible;
+        }
+      </style></noscript
+    >
   </head>
   <body>
-    <header id="site-header"></header>
+    <header id="site-header">
+      <noscript>
+        <nav class="nav-fallback container" aria-label="Main">
+          <a href="index.html">Home</a> <a href="about.html">About</a> <a href="projects.html">Projects</a>
+          <a href="play.html">Play</a>
+        </nav>
+      </noscript>
+    </header>
 
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" class="is-loading" tabindex="-1">
       <div class="container">
         <div class="projects-head">
           <h1>Projects</h1>
@@ -56,9 +72,9 @@
       </div>
     </main>
 
-    <dialog class="dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <dialog class="modal dialog" id="project-dialog" aria-labelledby="project-dialog-title">
       <div class="dialog__bar">
-        <button class="dialog__close" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
+        <button class="modal__close" type="button" data-close>Close <span aria-hidden="true">&times;</span></button>
       </div>
       <div class="dialog__body" id="project-dialog-body"></div>
     </dialog>

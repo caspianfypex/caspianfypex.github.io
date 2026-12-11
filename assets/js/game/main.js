@@ -207,7 +207,8 @@ function render() {
     colors,
     titles,
     scale: canvas.width / VIEW_W,
-    dpr: window.devicePixelRatio || 1
+    dpr: window.devicePixelRatio || 1,
+    player: game.player
   });
 }
 
@@ -224,12 +225,19 @@ function update(dt) {
 
 let frameId = 0;
 let lastTime = null;
+let mapOnScreen = true;
+
+new IntersectionObserver(([entry]) => {
+  mapOnScreen = entry.isIntersecting;
+  if (mapOnScreen) render();
+}).observe(canvas);
 
 function frame(now) {
   const dt = lastTime === null ? 0 : Math.min((now - lastTime) / 1000, 0.05);
   lastTime = now;
   update(dt);
-  render();
+  // Redraw only while the map is in use: not behind a panel or the start screen, nor scrolled out of view
+  if (game.mode === "playing" && mapOnScreen) render();
   frameId = requestAnimationFrame(frame);
 }
 
@@ -266,12 +274,15 @@ skipButton.addEventListener("click", () => {
   } else {
     resize();
     startLoop();
+    // Hand the keyboard back to the game, otherwise the arrow keys would stay on the button
+    (game.mode === "start" ? startButton : canvas).focus({ preventScroll: true });
   }
 });
 
 // ---------- Start ----------
 startButton.addEventListener("click", () => {
   startScreen.hidden = true;
+  canvas.tabIndex = 0; // the map becomes a tab stop only once the game has started
   resume("playing");
   // Bring the map and the touch controls into view together
   if (smallScreen.matches) root.scrollIntoView({ block: "nearest" });
@@ -286,3 +297,4 @@ new ResizeObserver(resize).observe(canvas);
 watchPixelRatio();
 resize();
 startLoop();
+document.fonts.ready.then(render); // signs use the site font: redraw once it has loaded

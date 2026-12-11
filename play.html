@@ -36,11 +36,19 @@
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
     <link rel="stylesheet" href="assets/css/play.css" />
+    <script src="assets/data/profile.js" defer></script>
     <script src="assets/js/components.js" defer></script>
     <script type="module" src="assets/js/game/main.js"></script>
   </head>
   <body>
-    <header id="site-header"></header>
+    <header id="site-header">
+      <noscript>
+        <nav class="nav-fallback container" aria-label="Main">
+          <a href="index.html">Home</a> <a href="about.html">About</a> <a href="projects.html">Projects</a>
+          <a href="play.html">Play</a>
+        </nav>
+      </noscript>
+    </header>
 
     <main id="main-content" tabindex="-1">
       <div class="container play">
@@ -59,17 +67,7 @@
           <div class="hud">
             <div class="hud__progress">
               <p id="hud-count">Sections discovered: 0/8</p>
-              <div
-                class="xp"
-                id="xp"
-                role="progressbar"
-                aria-label="Experience points"
-                aria-valuemin="0"
-                aria-valuemax="800"
-                aria-valuenow="0"
-              >
-                <span class="xp__fill" id="xp-fill"></span>
-              </div>
+              <progress class="xp" id="xp" max="800" value="0" aria-label="Experience points"></progress>
               <p class="hud__xp" id="xp-text">0 XP</p>
             </div>
             <div class="hud__actions">
@@ -84,7 +82,7 @@
               <canvas
                 class="game__canvas"
                 id="town"
-                tabindex="0"
+                tabindex="-1"
                 aria-label="Sinan's Town game map. Move with the arrow keys or W A S D. Press Enter or Space near a building to open it."
               ></canvas>
 
@@ -164,28 +162,28 @@
         </div>
 
         <!-- The same sections as the game, as normal HTML (filled from profile.js) -->
-        <div class="plain" id="plain-resume" tabindex="-1" aria-label="Plain resume" role="region" hidden></div>
+        <section class="plain" id="plain-resume" tabindex="-1" aria-label="Plain resume" hidden></section>
       </div>
     </main>
 
-    <dialog class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <dialog class="modal panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
       <div class="panel__head">
         <div>
           <p class="panel__kicker" id="panel-building"></p>
           <h2 class="panel__title" id="panel-title"></h2>
         </div>
-        <button class="panel__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
+        <button class="modal__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
       </div>
       <div class="panel__body" id="panel-body"></div>
     </dialog>
 
-    <dialog class="panel" id="end-screen" role="dialog" aria-modal="true" aria-labelledby="end-title">
+    <dialog class="modal panel" id="end-screen" role="dialog" aria-modal="true" aria-labelledby="end-title">
       <div class="panel__head">
         <div>
           <p class="panel__kicker">Sinan's Town</p>
           <h2 class="panel__title" id="end-title">Town explored!</h2>
         </div>
-        <button class="panel__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
+        <button class="modal__close" type="button" data-close autofocus>Close <kbd>Esc</kbd></button>
       </div>
       <div class="panel__body">
         <div class="card summary">
@@ -197,7 +195,7 @@
           <ul class="summary__achievements" id="end-achievements"></ul>
         </div>
         <div class="summary__actions">
-          <a class="btn btn--primary" id="end-github" target="_blank" rel="noopener"
+          <a class="btn btn--primary" id="end-github"
             >GitHub<span class="visually-hidden"> (opens in a new tab)</span></a
           >
           <a class="btn btn--secondary" href="projects.html">Projects</a>

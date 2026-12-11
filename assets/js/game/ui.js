@@ -3,17 +3,13 @@
 // and the plain resume
 // (the start screen is plain HTML in play.html)
 
+import "../dom.js"; // sets window.dom
 import { SECTIONS } from "./sections.js";
+
+const { el } = window.dom;
 
 const TOAST_MS = 4500;
 const byId = (id) => document.getElementById(id);
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 /**
  * @param {object} handlers  onPrompt, onPanelClose, onEndClose, onSummary, onSound, onReset, onPointerUsed
@@ -100,9 +96,8 @@ export function createUI(handlers) {
     updateHUD({ count, total, points, maxPoints }) {
       byId("hud-count").textContent = `Sections discovered: ${count}/${total}`;
       byId("xp-text").textContent = `${points} XP`;
-      byId("xp-fill").style.width = `${(points / maxPoints) * 100}%`;
-      xp.setAttribute("aria-valuemax", maxPoints);
-      xp.setAttribute("aria-valuenow", points);
+      xp.max = maxPoints;
+      xp.value = points;
       summaryButton.hidden = count < total;
     },
 
@@ -155,7 +150,7 @@ export function createUI(handlers) {
           return item;
         })
       );
-      byId("end-github").href = links.github;
+      Object.assign(byId("end-github"), { href: links.github, target: "_blank", rel: "noopener" });
       end.showModal();
       end.scrollTop = 0;
     }

@@ -5,6 +5,8 @@
 (() => {
   "use strict";
 
+  const { el } = window.dom;
+
   const ALL = "All";
 
   const grid = document.getElementById("project-grid");
@@ -19,12 +21,6 @@
   let lastTrigger = null;
 
   // ---------- Small DOM helpers ----------
-  function el(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
 
   function placeholder(label) {
     const box = el("div", "media__placeholder");
@@ -38,7 +34,8 @@
   }
 
   // A fixed-ratio frame holding a lazy image, with a placeholder if it fails
-  function media(image) {
+  // `sizes` is only used for cards: it lets the browser pick the 600px copy on small screens
+  function media(image, sizes) {
     const frame = el("div", "media");
     if (!image || !image.src) {
       frame.appendChild(placeholder(""));
@@ -49,8 +46,18 @@
     img.loading = "lazy";
     img.decoding = "async";
     img.addEventListener("error", () => {
+      // If the small copy is missing, try the full-size file before giving up
+      if (img.srcset) {
+        img.removeAttribute("srcset");
+        img.src = image.src;
+        return;
+      }
       frame.replaceChildren(placeholder(image.alt || "project image"));
     });
+    if (sizes && image.small) {
+      img.srcset = `${image.small} 600w, ${image.src} 1200w`;
+      img.sizes = sizes;
+    }
     img.src = image.src; // set last, so loading="lazy" and the handler apply
     frame.appendChild(img);
     return frame;
@@ -88,7 +95,10 @@
 
     body.append(metaLine(project), heading, el("p", "project-card__summary", project.summary), tagList(project.tags));
 
-    item.append(media(project.images && project.images[0]), body);
+    item.append(
+      media(project.images && project.images[0], "(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw"),
+      body
+    );
     return item;
   }
 
@@ -194,9 +204,13 @@
   if (!data.length) {
     status.classList.remove("visually-hidden");
     status.textContent = "No projects to show yet.";
+    document.getElementById("main-content").classList.remove("is-loading");
     return;
   }
 
   data.forEach((project) => grid.appendChild(createCard(project)));
   renderFilters();
+
+  // Everything is in place: show the page (see .is-loading in layout.css)
+  document.getElementById("main-content").classList.remove("is-loading");
 })();

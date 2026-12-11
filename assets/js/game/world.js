@@ -85,6 +85,7 @@ BUILDINGS.forEach((b) => {
   if (b.park) parkFence(b).forEach(([x, y]) => block(x, y));
   else block(b.x, b.y, b.w, b.h);
 });
+block(36, 26); // the post office mailbox, drawn beside its door
 TREES.forEach(([x, y]) => block(x, y));
 [OAK.trunk, FOUNTAIN, POND, BENCH].forEach((r) => block(r.x, r.y, r.w, r.h));
 
@@ -344,7 +345,11 @@ export function createGround(colors) {
   const ctx = canvas.getContext("2d");
 
   drawGrassAndPaths(ctx, colors);
-  BUILDINGS.forEach((b) => (b.park ? drawPark(ctx, colors, b) : drawBuilding(ctx, colors, b)));
+  drawPark(
+    ctx,
+    colors,
+    BUILDINGS.find((b) => b.park)
+  );
   drawFountain(ctx, colors);
 
   for (let x = 0; x < MAP_W; x++) {
@@ -369,6 +374,25 @@ function blob(ctx, color, x, y, w, h) {
 
 /** Things the player can walk behind, drawn in front or behind depending on baseY */
 export function createProps(colors) {
+  // Buildings are props too, so a player standing behind one is hidden by its chimney, flag or antenna
+  const houses = BUILDINGS.filter((b) => !b.park).map((b) => {
+    // The canvas is larger than the footprint: roof overhang, chimneys, poles and the mailbox stick out
+    const originX = b.x * TILE - 6;
+    const originY = b.y * TILE - 22;
+    const art = document.createElement("canvas");
+    art.width = b.w * TILE + 24;
+    art.height = b.h * TILE + 28;
+    const artCtx = art.getContext("2d");
+    artCtx.translate(-originX, -originY);
+    drawBuilding(artCtx, colors, b);
+    return {
+      baseY: (b.y + b.h) * TILE,
+      draw(ctx, camX, camY) {
+        ctx.drawImage(art, originX - camX, originY - camY);
+      }
+    };
+  });
+
   const trees = TREES.map(([tx, ty]) => {
     const x = tx * TILE;
     const y = ty * TILE;
@@ -415,11 +439,11 @@ export function createProps(colors) {
     }
   };
 
-  return [...trees, oak];
+  return [...houses, ...trees, oak];
 }
 
 /** Building signs, drawn at screen resolution so the text stays sharp and readable */
-export function drawSigns(ctx, { camX, camY, scale, dpr, colors, titles }) {
+export function drawSigns(ctx, { camX, camY, scale, dpr, colors, titles, player }) {
   // 7 map pixels tall, but never smaller than 12 CSS pixels on small screens
   const size = Math.round(Math.max(7 * scale, 12 * dpr));
   ctx.font = `600 ${size}px ${colors.font}`;
@@ -436,6 +460,16 @@ export function drawSigns(ctx, { camX, camY, scale, dpr, colors, titles }) {
     const height = Math.ceil(size * 1.6);
     if (x < -width || x > ctx.canvas.width + width || y < -height || y > ctx.canvas.height + height) return;
 
+    // Fade a sign while the player stands behind it (for example in the park gate)
+    const halfW = width / scale / 2;
+    const halfH = height / scale / 2;
+    const covers =
+      player.x + 6 > door.x - halfW &&
+      player.x - 6 < door.x + halfW &&
+      player.y > signY - halfH &&
+      player.y - 15 < signY + halfH;
+    ctx.globalAlpha = covers ? 0.3 : 1;
+
     const border = Math.max(1, Math.round(scale));
     ctx.fillStyle = colors.accent;
     ctx.fillRect(x - width / 2 - border, y - height / 2 - border, width + border * 2, height + border * 2);
@@ -443,6 +477,7 @@ export function drawSigns(ctx, { camX, camY, scale, dpr, colors, titles }) {
     ctx.fillRect(x - width / 2, y - height / 2, width, height);
     ctx.fillStyle = colors.ink;
     ctx.fillText(label, x, y + size * 0.05);
+    ctx.globalAlpha = 1;
   });
 }
 

@@ -4,16 +4,13 @@
 
 import "../../data/profile.js"; // sets window.PROFILE
 import "../../data/projects.js"; // sets window.projects
+import "../dom.js"; // sets window.dom
+
+const { el } = window.dom;
 
 const profile = () => window.PROFILE;
 
 // ---------- Small DOM helpers (text is always set with textContent) ----------
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function list(tag, className, items, renderItem) {
   const node = el(tag, className);
@@ -81,6 +78,10 @@ function renderProjects() {
       image.alt = cover.alt;
       image.loading = "lazy";
       image.addEventListener("error", () => image.remove());
+      if (cover.small) {
+        image.srcset = `${cover.small} 600w, ${cover.src} 1200w`;
+        image.sizes = "(min-width: 40rem) 36rem, 100vw";
+      }
       image.src = cover.src;
       item.appendChild(image);
     }

@@ -5,15 +5,10 @@
 (() => {
   "use strict";
 
+  const { el } = window.dom;
+
   const profile = window.PROFILE;
   if (!profile) return;
-
-  function el(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
 
   function timelineItem(entry) {
     const li = el("li", "timeline__item");
@@ -85,4 +80,7 @@
   renderTimelines();
   renderSkills();
   renderFunFacts();
+
+  // Everything is in place: show the page (see .is-loading in layout.css)
+  document.getElementById("main-content").classList.remove("is-loading");
 })();

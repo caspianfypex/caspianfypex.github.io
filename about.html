@@ -36,14 +36,29 @@
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
     <link rel="stylesheet" href="assets/css/about.css" />
-    <script src="assets/js/components.js" defer></script>
     <script src="assets/data/profile.js" defer></script>
+    <script src="assets/js/dom.js" defer></script>
+    <script src="assets/js/components.js" defer></script>
     <script src="assets/js/about.js" defer></script>
+    <noscript
+      ><style>
+        .is-loading > * {
+          visibility: visible;
+        }
+      </style></noscript
+    >
   </head>
   <body>
-    <header id="site-header"></header>
+    <header id="site-header">
+      <noscript>
+        <nav class="nav-fallback container" aria-label="Main">
+          <a href="index.html">Home</a> <a href="about.html">About</a> <a href="projects.html">Projects</a>
+          <a href="play.html">Play</a>
+        </nav>
+      </noscript>
+    </header>
 
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" class="is-loading" tabindex="-1">
       <div class="container">
         <!-- All text below the headings comes from assets/data/profile.js -->
 

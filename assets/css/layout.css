@@ -341,3 +341,38 @@ main {
     justify-content: space-between;
   }
 }
+
+/* ---------- Space for injected parts ---------- */
+/* The header and footer are filled in by JavaScript. Reserving their height stops the page
+   from jumping when they appear. */
+#site-header {
+  min-height: calc(var(--header-height) + 1px);
+}
+
+#site-footer {
+  min-height: 9.8rem;
+}
+
+@media (min-width: 40rem) {
+  #site-footer {
+    min-height: 6.8rem;
+  }
+}
+
+/* Pages that build their content with JavaScript hide it until it is ready, so nothing jumps.
+   (The pages show it again inside <noscript>.) */
+.is-loading > * {
+  visibility: hidden;
+}
+
+body:has(.is-loading) #site-footer {
+  visibility: hidden;
+}
+
+/* Links shown instead of the navbar when JavaScript is off */
+.nav-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-4);
+}

@@ -22,10 +22,10 @@ const ACTION_KEYS = ["Enter", "NumpadEnter", "Space"];
 export function createInput({ root, isActive, onInteract }) {
   const held = new Map(); // source key -> direction, in the order pressed
 
-  // Only react when focus is in the game or nowhere in particular,
-  // so the navbar and the rest of the page keep their normal keys
+  // Only react while focus is inside the game (the map, its buttons or the pad), so the navbar,
+  // the rest of the page and keyboard scrolling keep their normal keys
   function isForGame(target) {
-    return target === document.body || target === document.getElementById("main-content") || root.contains(target);
+    return root.contains(target);
   }
 
   window.addEventListener("keydown", (event) => {

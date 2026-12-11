@@ -36,10 +36,18 @@
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
     <link rel="stylesheet" href="assets/css/home.css" />
+    <script src="assets/data/profile.js" defer></script>
     <script src="assets/js/components.js" defer></script>
   </head>
   <body>
-    <header id="site-header"></header>
+    <header id="site-header">
+      <noscript>
+        <nav class="nav-fallback container" aria-label="Main">
+          <a href="index.html">Home</a> <a href="about.html">About</a> <a href="projects.html">Projects</a>
+          <a href="play.html">Play</a>
+        </nav>
+      </noscript>
+    </header>
 
     <main id="main-content" tabindex="-1">
       <div class="container">

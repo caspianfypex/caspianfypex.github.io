@@ -19,7 +19,7 @@ window.PROFILE = {
   tagline: "First-year CS student at ADA University who breaks things to learn how they work.",
 
   intro:
-    "I am from Azerbaijan and currently study Computer Science at ADA University, starting in Fall 2026. I am interested in Artificial Intelligence, Machine Learning, and Backend Engineering, and I have practical experience developing backend applications and AI-powered systems. My long-term academic goal is to pursue a Master's degree in AI/ML in the United States.",
+    "I am from Azerbaijan and have been studying Computer Science at ADA University since Fall 2026. I am interested in Artificial Intelligence, Machine Learning, and Backend Engineering, and I have practical experience developing backend applications and AI-powered systems. My long-term academic goal is to pursue a Master's degree in AI/ML in the United States.",
 
   status: [
     { label: "Currently studying", value: "BSCS at ADA" },
