@@ -1,0 +1,4 @@
+# Store text files with LF line endings on every machine
+* text=auto eol=lf
+*.jpg binary
+*.png binary
