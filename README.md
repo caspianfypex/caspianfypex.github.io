@@ -52,7 +52,7 @@ The Home, About and Projects pages also work when the file is opened directly. T
 
 ## Credits/AI use
 
-- **AI assistance:** this site was built with the help of Claude, an AI assistant from Anthropic, used through Claude Code. Claude wrote most of the HTML, CSS and JavaScript, the pixel art drawn in code, the favicon and link-preview image, and the jokes told by the golden robot. It also ran layout, accessibility and keyboard checks and fixed the problems they found.
+- **AI assistance:** this site was built with the help of Claude, an AI assistant from Anthropic, used through the Cursor code editor. Claude wrote most of the HTML, CSS and JavaScript, the pixel art drawn in code, the favicon and link-preview image, and the jokes told by the golden robot. It also ran layout, accessibility and keyboard checks and fixed the problems they found.
 - **Human work:** all resume content, including the text of the About and Projects pages, the photos and the project videos, comes from Sinan Tahirov and his project teams. The wording was kept, with only grammar fixes. Sinan also reviewed and directed every step.
 - **Fonts:** Fraunces and Inter, licensed under the SIL Open Font License, loaded from Google Fonts.
 - **Development tools** (not part of the site): Prettier for code formatting, axe-core and html-validate for accessibility and markup checks.
